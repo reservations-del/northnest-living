@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
+import { useTravelEnquiry } from "../lib/use-travel-enquiry";
+import type { TripAnswers } from "../lib/travel-enquiry";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/plan.css?raw";
 
@@ -22,6 +24,8 @@ export const Route = createFileRoute("/plan")({
 
 function Index() {
   const mobileMenu = useSiteMenu();
+  const { selected } = Route.useSearch();
+  const selectedJourneys = selected ? selected.split("||").filter(Boolean).slice(0, 42) : [];
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -90,7 +94,7 @@ function Index() {
               </div>
             </div>
           </section>
-          <ImportedSectionTellUsAboutYour />
+          <ImportedSectionTellUsAboutYour selectedJourneys={selectedJourneys} />
           <ImportedSectionQuickAnswers />
           <section className="magnet-band scenic-outro [color:var(--ink)]" id="guide">
             <div className="wrap">
