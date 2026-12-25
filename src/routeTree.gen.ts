@@ -14,6 +14,10 @@ import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as JourneysArunachalAssamItineraryRouteImport } from './routes/journeys_.arunachal-assam-itinerary'
+import { Route as JourneysArunachalItineraryRouteImport } from './routes/journeys_.arunachal-itinerary'
+import { Route as JourneysAssamItineraryRouteImport } from './routes/journeys_.assam-itinerary'
+import { Route as JourneysMeghalayaAssamItineraryRouteImport } from './routes/journeys_.meghalaya-assam-itinerary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +44,29 @@ const PlanRoute = PlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneysArunachalAssamItineraryRoute =
+  JourneysArunachalAssamItineraryRouteImport.update({
+    id: '/journeys_/arunachal-assam-itinerary',
+    path: '/journeys/arunachal-assam-itinerary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JourneysArunachalItineraryRoute =
+  JourneysArunachalItineraryRouteImport.update({
+    id: '/journeys_/arunachal-itinerary',
+    path: '/journeys/arunachal-itinerary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JourneysAssamItineraryRoute = JourneysAssamItineraryRouteImport.update({
+  id: '/journeys_/assam-itinerary',
+  path: '/journeys/assam-itinerary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneysMeghalayaAssamItineraryRoute =
+  JourneysMeghalayaAssamItineraryRouteImport.update({
+    id: '/journeys_/meghalaya-assam-itinerary',
+    path: '/journeys/meghalaya-assam-itinerary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +74,10 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/journeys': typeof JourneysRoute
   '/plan': typeof PlanRoute
+  '/journeys/arunachal-assam-itinerary': typeof JourneysArunachalAssamItineraryRoute
+  '/journeys/arunachal-itinerary': typeof JourneysArunachalItineraryRoute
+  '/journeys/assam-itinerary': typeof JourneysAssamItineraryRoute
+  '/journeys/meghalaya-assam-itinerary': typeof JourneysMeghalayaAssamItineraryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +85,10 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/journeys': typeof JourneysRoute
   '/plan': typeof PlanRoute
+  '/journeys/arunachal-assam-itinerary': typeof JourneysArunachalAssamItineraryRoute
+  '/journeys/arunachal-itinerary': typeof JourneysArunachalItineraryRoute
+  '/journeys/assam-itinerary': typeof JourneysAssamItineraryRoute
+  '/journeys/meghalaya-assam-itinerary': typeof JourneysMeghalayaAssamItineraryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,14 +97,45 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/journeys': typeof JourneysRoute
   '/plan': typeof PlanRoute
+  '/journeys_/arunachal-assam-itinerary': typeof JourneysArunachalAssamItineraryRoute
+  '/journeys_/arunachal-itinerary': typeof JourneysArunachalItineraryRoute
+  '/journeys_/assam-itinerary': typeof JourneysAssamItineraryRoute
+  '/journeys_/meghalaya-assam-itinerary': typeof JourneysMeghalayaAssamItineraryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/destinations' | '/how-it-works' | '/journeys' | '/plan'
+  fullPaths:
+    | '/'
+    | '/destinations'
+    | '/how-it-works'
+    | '/journeys'
+    | '/plan'
+    | '/journeys/arunachal-assam-itinerary'
+    | '/journeys/arunachal-itinerary'
+    | '/journeys/assam-itinerary'
+    | '/journeys/meghalaya-assam-itinerary'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/destinations' | '/how-it-works' | '/journeys' | '/plan'
+  to:
+    | '/'
+    | '/destinations'
+    | '/how-it-works'
+    | '/journeys'
+    | '/plan'
+    | '/journeys/arunachal-assam-itinerary'
+    | '/journeys/arunachal-itinerary'
+    | '/journeys/assam-itinerary'
+    | '/journeys/meghalaya-assam-itinerary'
   id:
-    '__root__' | '/' | '/destinations' | '/how-it-works' | '/journeys' | '/plan'
+    | '__root__'
+    | '/'
+    | '/destinations'
+    | '/how-it-works'
+    | '/journeys'
+    | '/plan'
+    | '/journeys_/arunachal-assam-itinerary'
+    | '/journeys_/arunachal-itinerary'
+    | '/journeys_/assam-itinerary'
+    | '/journeys_/meghalaya-assam-itinerary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,6 +144,10 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   JourneysRoute: typeof JourneysRoute
   PlanRoute: typeof PlanRoute
+  JourneysArunachalAssamItineraryRoute: typeof JourneysArunachalAssamItineraryRoute
+  JourneysArunachalItineraryRoute: typeof JourneysArunachalItineraryRoute
+  JourneysAssamItineraryRoute: typeof JourneysAssamItineraryRoute
+  JourneysMeghalayaAssamItineraryRoute: typeof JourneysMeghalayaAssamItineraryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,6 +187,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journeys_/arunachal-assam-itinerary': {
+      id: '/journeys_/arunachal-assam-itinerary'
+      path: '/journeys/arunachal-assam-itinerary'
+      fullPath: '/journeys/arunachal-assam-itinerary'
+      preLoaderRoute: typeof JourneysArunachalAssamItineraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journeys_/arunachal-itinerary': {
+      id: '/journeys_/arunachal-itinerary'
+      path: '/journeys/arunachal-itinerary'
+      fullPath: '/journeys/arunachal-itinerary'
+      preLoaderRoute: typeof JourneysArunachalItineraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journeys_/assam-itinerary': {
+      id: '/journeys_/assam-itinerary'
+      path: '/journeys/assam-itinerary'
+      fullPath: '/journeys/assam-itinerary'
+      preLoaderRoute: typeof JourneysAssamItineraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journeys_/meghalaya-assam-itinerary': {
+      id: '/journeys_/meghalaya-assam-itinerary'
+      path: '/journeys/meghalaya-assam-itinerary'
+      fullPath: '/journeys/meghalaya-assam-itinerary'
+      preLoaderRoute: typeof JourneysMeghalayaAssamItineraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -126,6 +224,10 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   JourneysRoute: JourneysRoute,
   PlanRoute: PlanRoute,
+  JourneysArunachalAssamItineraryRoute: JourneysArunachalAssamItineraryRoute,
+  JourneysArunachalItineraryRoute: JourneysArunachalItineraryRoute,
+  JourneysAssamItineraryRoute: JourneysAssamItineraryRoute,
+  JourneysMeghalayaAssamItineraryRoute: JourneysMeghalayaAssamItineraryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
