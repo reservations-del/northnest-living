@@ -257,7 +257,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc">
+            <div className="inc-desc accordion-desc" aria-hidden="true">
               <p>Inner Line and Protected Area Permits arranged and confirmed in writing before you travel.</p>
             </div>
           </div>
@@ -276,7 +276,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc">
+            <div className="inc-desc accordion-desc" aria-hidden="true">
               <p>Nearest hospital, evacuation route, network dead zones and landslide-prone stretches, mapped for your route.</p>
             </div>
           </div>
@@ -295,7 +295,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc">
+            <div className="inc-desc accordion-desc" aria-hidden="true">
               <p>A real person on call for the length of your trip, not a chatbot, not a queue.</p>
             </div>
           </div>
@@ -315,7 +315,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc">
+            <div className="inc-desc accordion-desc" aria-hidden="true">
               <p>Named, consenting hosts and makers, paid fairly and credited for the knowledge they hold.</p>
             </div>
           </div>
@@ -334,7 +334,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc">
+            <div className="inc-desc accordion-desc" aria-hidden="true">
               <p>USD and INR shown openly, all-inclusive quotes, deposit not prepayment, clear cancellation terms.</p>
             </div>
           </div>
@@ -353,7 +353,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc">
+            <div className="inc-desc accordion-desc" aria-hidden="true">
               <p>What your trip returned to the communities you visited, measured, and shared with you.</p>
             </div>
           </div>

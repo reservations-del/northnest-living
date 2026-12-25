@@ -614,7 +614,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
               <p>Up to 95% back if you cancel 45+ days out, a full refund on group departures when someone takes your place, and approved refunds paid within 7–10 business days.</p>
             </div>
           </div>
@@ -634,7 +634,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
               <p>Guides, homestays and makers co-design your journey and are paid fairly and transparently, knowledge is credited to those who hold it.</p>
             </div>
           </div>
@@ -653,7 +653,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
               <p>Fewer stops, longer stays, and time for weather and conversation. A default of 2+ nights per base, never a punishing drive.</p>
             </div>
           </div>
@@ -671,7 +671,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
               <p>Clean beds, safe transport, hot water and good food, dependable where it matters, without losing the sense of place.</p>
             </div>
           </div>
@@ -690,7 +690,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
               <p>Every trip produces an impact record. Group size is set by what the place can absorb, never by revenue.</p>
             </div>
           </div>
@@ -709,7 +709,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
               <p>USD and INR shown openly, all-inclusive quotes, deposit, not full prepayment, and clear cancellation terms. No black boxes.</p>
             </div>
           </div>

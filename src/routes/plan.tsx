@@ -557,22 +557,22 @@ function ImportedSectionQuickAnswers() {
         <div className="faq-grid [gap:1rem_2.4rem]">
           <div>
             <div className="faq-item open [border-bottom:1px_solid_var(--line)] [cursor:pointer]">
-              <div className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem]">How soon will I hear back?<span className="ind flex-none" /></div>
-              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s]">A real person replies on WhatsApp within the hour, 9am to 9pm, then follows up with first ideas or a costed preview. Messages after 9pm are answered first thing the next morning.</div>
+              <button type="button" className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem] text-left [background:transparent] [border:0px] [cursor:pointer] [font:inherit] [padding:0px] [width:100%]" aria-expanded="true" onClick={toggleFaq}>How soon will I hear back?<span className="ind flex-none" /></button>
+              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s] aria-hidden="false">A real person replies on WhatsApp within the hour, 9am to 9pm, then follows up with first ideas or a costed preview. Messages after 9pm are answered first thing the next morning.</div>
             </div>
             <div className="faq-item [border-bottom:1px_solid_var(--line)] [cursor:pointer]">
-              <div className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem]">Does enquiring commit me to anything?<span className="ind flex-none" /></div>
-              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s]">Not at all. The first conversation and the costed preview are free and carry no obligation. You only reserve, with a deposit, never a full prepayment, once you're happy with the plan.</div>
+              <button type="button" className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem] text-left [background:transparent] [border:0px] [cursor:pointer] [font:inherit] [padding:0px] [width:100%]" aria-expanded="false" onClick={toggleFaq}>Does enquiring commit me to anything?<span className="ind flex-none" /></button>
+              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s] aria-hidden="true">Not at all. The first conversation and the costed preview are free and carry no obligation. You only reserve, with a deposit, never a full prepayment, once you're happy with the plan.</div>
             </div>
           </div>
           <div>
             <div className="faq-item [border-bottom:1px_solid_var(--line)] [cursor:pointer]">
-              <div className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem]">Can you help with permits and flights?<span className="ind flex-none" /></div>
-              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s]">We arrange all Inner Line and Protected Area Permits and confirm them in writing before you travel. We advise on flights to the gateway (usually Guwahati) but don't sell them, you book those directly for the best fare.</div>
+              <button type="button" className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem] text-left [background:transparent] [border:0px] [cursor:pointer] [font:inherit] [padding:0px] [width:100%]" aria-expanded="false" onClick={toggleFaq}>Can you help with permits and flights?<span className="ind flex-none" /></button>
+              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s] aria-hidden="true">We arrange all Inner Line and Protected Area Permits and confirm them in writing before you travel. We advise on flights to the gateway (usually Guwahati) but don't sell them, you book those directly for the best fare.</div>
             </div>
             <div className="faq-item [border-bottom:1px_solid_var(--line)] [cursor:pointer]">
-              <div className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem]">I'm a travel agent, can we work together?<span className="ind flex-none" /></div>
-              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s]">Yes. We work with international specialist operators and agents on a B2B basis. Choose “B2B / travel-agent partnership” in the form, or write to trade@northnest.in, and we'll share rates and terms.</div>
+              <button type="button" className="faq-q items-center justify-between [color:var(--green-deep)] [font-size:1.02rem] [font-weight:600] [gap:1rem] text-left [background:transparent] [border:0px] [cursor:pointer] [font:inherit] [padding:0px] [width:100%]" aria-expanded="false" onClick={toggleFaq}>I'm a travel agent, can we work together?<span className="ind flex-none" /></button>
+              <div className="faq-a [color:var(--ink-soft)] [font-size:0.92rem] [overflow:hidden] [transition:max-height_0.35s] aria-hidden="true">Yes. We work with international specialist operators and agents on a B2B basis. Choose “B2B / travel-agent partnership” in the form, or write to trade@northnest.in, and we'll share rates and terms.</div>
             </div>
           </div>
         </div>
