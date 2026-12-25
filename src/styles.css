@@ -366,3 +366,13 @@
   color: var(--green-deep);
   font-size: 0.86rem;
 }
+
+.page-home .dest-map svg[data-active-state="arunachal"] path[aria-label^="Arunachal"],
+.page-home .dest-map svg[data-active-state="assam"] path[aria-label^="Assam"],
+.page-home .dest-map svg[data-active-state="meghalaya"] path[aria-label^="Meghalaya"],
+.page-home .dest-map svg[data-active-state="manipur"] path[aria-label^="Manipur"],
+.page-home .dest-map svg[data-active-state="mizoram"] path[aria-label^="Mizoram"],
+.page-home .dest-map svg[data-active-state="nagaland"] path[aria-label^="Nagaland"],
+.page-home .dest-map svg[data-active-state="tripura"] path[aria-label^="Tripura"] {
+  fill: var(--gold);
+}

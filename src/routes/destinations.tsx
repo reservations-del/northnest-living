@@ -147,7 +147,7 @@ function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
-function ImportedSection({ state, selectedTrips, onToggleTrip }: { state?: string; selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
+function ImportedSection({ state, selectedTrips, onToggleTrip }: { state: string | undefined; selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
   return (
     <section className="escapes-body">
       <div className="wrap">

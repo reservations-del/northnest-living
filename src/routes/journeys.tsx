@@ -227,7 +227,7 @@ function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
-function ImportedSectionArunachalItinerary({ state, selectedTrips, onToggleTrip }: { state?: string; selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
+function ImportedSectionArunachalItinerary({ state, selectedTrips, onToggleTrip }: { state: string | undefined; selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
   return (
     <section className="catalogue" style={{ paddingTop: "clamp(28px, 4vw, 44px)" }} id="catalogue">
       <div className="wrap">
