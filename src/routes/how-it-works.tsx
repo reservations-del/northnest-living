@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/how-it-works.css?raw";
+
+function toggleAccordionItem(event: ReactMouseEvent<HTMLButtonElement>) {
+  const item = event.currentTarget.closest(".accordion-item");
+  if (!item) return;
+  const isOpen = item.classList.toggle("is-open");
+  event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+  item.querySelector(".accordion-desc")?.setAttribute("aria-hidden", String(!isOpen));
+}
 
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({ meta: [
@@ -236,7 +244,7 @@ function ImportedSectionWhatWellHeldActually() {
         </div>
         <div className="inc-grid accordion-grid [@media(max-width:640px)]:[border-top:1px_solid_var(--line)]">
           <div className="inc-item accordion-item is-open [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[border-bottom:1px_solid_var(--line)]">
-            <button className={"inc-summary accordion-summary text-left [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={-1}>
+            <button className={"inc-summary accordion-summary text-left [pointer-events:auto] [cursor:pointer] [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={0} onClick={toggleAccordionItem} aria-expanded="true">
               <span className="ic flex-none place-items-center [background:rgba(63,95,58,0.1)]">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" />
@@ -254,7 +262,7 @@ function ImportedSectionWhatWellHeldActually() {
             </div>
           </div>
           <div className="inc-item accordion-item [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[border-bottom:1px_solid_var(--line)]">
-            <button className={"inc-summary accordion-summary text-left [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={-1}>
+            <button className={"inc-summary accordion-summary text-left [pointer-events:auto] [cursor:pointer] [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={0} onClick={toggleAccordionItem} aria-expanded="false">
               <span className="ic flex-none place-items-center [background:rgba(63,95,58,0.1)]">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -273,7 +281,7 @@ function ImportedSectionWhatWellHeldActually() {
             </div>
           </div>
           <div className="inc-item accordion-item [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[border-bottom:1px_solid_var(--line)]">
-            <button className={"inc-summary accordion-summary text-left [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={-1}>
+            <button className={"inc-summary accordion-summary text-left [pointer-events:auto] [cursor:pointer] [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={0} onClick={toggleAccordionItem} aria-expanded="false">
               <span className="ic flex-none place-items-center [background:rgba(63,95,58,0.1)]">
                 <svg viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="10" />
@@ -292,7 +300,7 @@ function ImportedSectionWhatWellHeldActually() {
             </div>
           </div>
           <div className="inc-item accordion-item [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[border-bottom:1px_solid_var(--line)]">
-            <button className={"inc-summary accordion-summary text-left [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={-1}>
+            <button className={"inc-summary accordion-summary text-left [pointer-events:auto] [cursor:pointer] [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={0} onClick={toggleAccordionItem} aria-expanded="false">
               <span className="ic flex-none place-items-center [background:rgba(63,95,58,0.1)]">
                 <svg viewBox="0 0 24 24">
                   <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
@@ -312,7 +320,7 @@ function ImportedSectionWhatWellHeldActually() {
             </div>
           </div>
           <div className="inc-item accordion-item [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[border-bottom:1px_solid_var(--line)]">
-            <button className={"inc-summary accordion-summary text-left [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={-1}>
+            <button className={"inc-summary accordion-summary text-left [pointer-events:auto] [cursor:pointer] [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={0} onClick={toggleAccordionItem} aria-expanded="false">
               <span className="ic flex-none place-items-center [background:rgba(63,95,58,0.1)]">
                 <svg viewBox="0 0 24 24">
                   <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
@@ -331,7 +339,7 @@ function ImportedSectionWhatWellHeldActually() {
             </div>
           </div>
           <div className="inc-item accordion-item [@media(max-width:640px)]:max-w-none [@media(max-width:640px)]:[border-bottom:1px_solid_var(--line)]">
-            <button className={"inc-summary accordion-summary text-left [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={-1}>
+            <button className={"inc-summary accordion-summary text-left [pointer-events:auto] [cursor:pointer] [background:0px_0px] [color:inherit] [font:inherit] [width:100%] [@media(max-width:640px)]:[-webkit-tap-highlight-color:transparent] [@media(max-width:640px)]:[&:focus-visible]:[outline:2px_solid_var(--gold)] [@media(max-width:640px)]:[&:focus-visible]:[outline-offset:3px]"} type="button" tabIndex={0} onClick={toggleAccordionItem} aria-expanded="false">
               <span className="ic flex-none place-items-center [background:rgba(63,95,58,0.1)]">
                 <svg viewBox="0 0 24 24">
                   <path d="M3 3v18h18" />
