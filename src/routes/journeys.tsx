@@ -2,16 +2,27 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { z } from "zod";
+import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/journeys.css?raw";
 
 export const Route = createFileRoute("/journeys")({
-  head: () => ({ meta: [{ title: "Northeast India Tours \u0026 Journeys | Small-Group \u0026 Custom, Northnest" }] }),
+  head: () => ({ meta: [
+    { title: "Northeast India Tours & Journeys | Small-Group & Custom, Northnest" },
+    { name: "description", content: "Browse Northnest small-group departures and custom journeys across Northeast India, with clear trip details and planning support." },
+    { property: "og:title", content: "Northeast India Tours & Journeys | Small-Group & Custom, Northnest" },
+    { property: "og:description", content: "Browse Northnest small-group departures and custom journeys across Northeast India, with clear trip details and planning support." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  validateSearch: z.object({ state: z.string().optional() }),
   staticData: { importedDocument: { html: { "className": "lora_22b62962-module__uMQZXq__variable manrope_59df1c12-module__oxVZlW__variable", "lang": "en" }, body: { "style": { "--img-footer-scenery": "url(\"/site-assets/e980c663bf389997.webp\")" } as import("react").CSSProperties } } },
   component: Index,
 });
 
 function Index() {
+  const mobileMenu = useSiteMenu();
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -55,7 +66,7 @@ function Index() {
                 <span>+91 99540 65459</span>
               </a>
               <a className="btn btn-gold items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/plan">Plan my trip</a>
-              <button className="menu-toggle [background:0px_0px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [cursor:pointer]" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+              <button className="menu-toggle [background:0px_0px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [cursor:pointer]" id="menuToggle" aria-label={mobileMenu.isOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenu.isOpen} aria-controls="navDrawer" ref={mobileMenu.triggerRef} onClick={mobileMenu.toggle}>
                 <span />
                 <span />
                 <span />
@@ -63,8 +74,8 @@ function Index() {
             </div>
           </div>
         </header>
-        <div className="nav-scrim [@media(max-width:949px)]:fixed [@media(max-width:949px)]:invisible [@media(max-width:949px)]:[background:rgba(43,46,38,0.45)] [@media(max-width:949px)]:[inset:0px] [@media(max-width:949px)]:[z-index:90]" aria-hidden="true" />
-        <ImportedAsideMenu />
+        <div className={"nav-scrim [@media(max-width:949px)]:fixed [@media(max-width:949px)]:[background:rgba(43,46,38,0.45)] [@media(max-width:949px)]:[inset:0px] [@media(max-width:949px)]:[z-index:90]" + (mobileMenu.isOpen ? " show" : "")} aria-hidden="true" onClick={mobileMenu.close} />
+        <ImportedAsideMenu isOpen={mobileMenu.isOpen} onClose={mobileMenu.close} />
         <main id="top">
           <section className="hero [color:var(--cream-light)] [overflow:hidden]" style={{ padding: "0px" }}>
             <img className="object-cover [z-index:0]" style={{ position: "absolute", height: "100%", width: "100%", inset: "0px", color: "transparent" }} alt="Tea gardens rolling towards hazy hills" fetchPriority="high" decoding="async" sizes="100vw" srcSet="/site-assets/f2f5400ee46711ec.avif 640w, /site-assets/1fc7933ffb35dda0.avif 750w, /site-assets/10e8e226cfc151af.avif 828w, /site-assets/bdd7558696d43dac.avif 1080w, /site-assets/35fff8b406ba541f.avif 1200w, /site-assets/f45fb6929c23dd0f.avif 1920w, /site-assets/b9ceafdf57f0bf14.avif 2048w, /site-assets/08b7eb84e1e28704.avif 3840w" src="/site-assets/08b7eb84e1e28704.avif" />
@@ -186,18 +197,18 @@ function Index() {
   );
 }
 
-function ImportedAsideMenu() {
+function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   return (
-    <aside className="nav-drawer [@media(max-width:949px)]:flex-col [@media(max-width:949px)]:fixed [@media(max-width:949px)]:invisible [@media(max-width:949px)]:w-[min(82vw,330px)] [@media(max-width:949px)]:[background:var(--paper)] [@media(max-width:949px)]:[border-left:1px_solid_var(--line)] [@media(max-width:949px)]:[bottom:0px] [@media(max-width:949px)]:[box-shadow:rgba(44,74,46,0.5)_-18px_0px_50px_-28px] [@media(max-width:949px)]:[overflow-y:auto] [@media(max-width:949px)]:[overscroll-behavior:contain] [@media(max-width:949px)]:[right:0px] [@media(max-width:949px)]:[top:0px] [@media(max-width:949px)]:[z-index:91]" id="navDrawer" aria-label="Menu" inert>
+    <aside className={"nav-drawer " + (isOpen ? "show " : "") + "[@media(max-width:949px)]:flex-col [@media(max-width:949px)]:fixed [@media(max-width:949px)]:w-[min(82vw,330px)] [@media(max-width:949px)]:[background:var(--paper)] [@media(max-width:949px)]:[border-left:1px_solid_var(--line)] [@media(max-width:949px)]:[bottom:0px] [@media(max-width:949px)]:[box-shadow:rgba(44,74,46,0.5)_-18px_0px_50px_-28px] [@media(max-width:949px)]:[overflow-y:auto] [@media(max-width:949px)]:[overscroll-behavior:contain] [@media(max-width:949px)]:[right:0px] [@media(max-width:949px)]:[top:0px] [@media(max-width:949px)]:[z-index:91]"} id="navDrawer" aria-label="Menu" aria-hidden={!isOpen} inert={!isOpen}>
       <div className="nav-drawer-head [@media(max-width:949px)]:items-center [@media(max-width:949px)]:flex-none [@media(max-width:949px)]:h-[74px] [@media(max-width:949px)]:justify-between [@media(max-width:949px)]:[border-bottom:1px_solid_var(--line)] [@media(max-width:949px)]:[gap:1rem]">
         <span className="nav-drawer-title [@media(max-width:949px)]:uppercase [@media(max-width:949px)]:[font-size:0.74rem] [@media(max-width:949px)]:[letter-spacing:0.14em]">Menu</span>
-        <button className="nav-drawer-close [@media(max-width:949px)]:rounded-[10px] [@media(max-width:949px)]:flex-none [@media(max-width:949px)]:h-[38px] [@media(max-width:949px)]:place-items-center [@media(max-width:949px)]:w-[38px] [@media(max-width:949px)]:[background:0px_0px] [@media(max-width:949px)]:[border-color:currentcolor] [@media(max-width:949px)]:[border-image:none] [@media(max-width:949px)]:[border-style:none] [@media(max-width:949px)]:[border-width:medium] [@media(max-width:949px)]:[color:var(--green)] [@media(max-width:949px)]:[cursor:pointer]" type="button" aria-label="Close menu">
+        <button className="nav-drawer-close [@media(max-width:949px)]:rounded-[10px] [@media(max-width:949px)]:flex-none [@media(max-width:949px)]:h-[38px] [@media(max-width:949px)]:place-items-center [@media(max-width:949px)]:w-[38px] [@media(max-width:949px)]:[background:0px_0px] [@media(max-width:949px)]:[border-color:currentcolor] [@media(max-width:949px)]:[border-image:none] [@media(max-width:949px)]:[border-style:none] [@media(max-width:949px)]:[border-width:medium] [@media(max-width:949px)]:[color:var(--green)] [@media(max-width:949px)]:[cursor:pointer]" type="button" aria-label="Close menu" onClick={onClose}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
       </div>
-      <nav className="nav-drawer-links [@media(max-width:949px)]:flex-col" aria-label="Mobile">
+      <nav className="nav-drawer-links [@media(max-width:949px)]:flex-col" aria-label="Mobile" onClick={onClose}>
         <a href="/">Home</a>
         <a className="active" aria-current="page" href="#">Journeys</a>
         <a href="/plan">Plan Your Trip</a>
