@@ -26,9 +26,9 @@ function toggleFaq(event: ReactMouseEvent<HTMLButtonElement>) {
 }
 
 function setSelectedMapState(svg: SVGSVGElement, path: SVGPathElement) {
-  const label = path.getAttribute("aria-label")?.split("—")[0].trim().toLowerCase().replaceAll(" ", "-");
+  const label = path.getAttribute("aria-label")?.split("—").at(0)?.trim().toLowerCase().replaceAll(" ", "-");
   if (!label) return;
-  svg.dataset.activeState = label;
+  svg.dataset["activeState"] = label;
   svg.querySelectorAll("path[aria-label]").forEach((statePath) => {
     statePath.setAttribute("aria-pressed", String(statePath === path));
     statePath.classList.toggle("on", statePath === path);
@@ -266,20 +266,20 @@ function ImportedSectionSevenStatesKnownDeeply() {
   const [activeMapState, setActiveMapState] = useState("assam");
   const handleMapSelection = (event: ReactMouseEvent<SVGSVGElement>) => {
     const path = (event.target as Element).closest<SVGPathElement>("path[aria-label]");
-    const label = path?.getAttribute("aria-label")?.split("—")[0].trim().toLowerCase().replaceAll(" ", "-");
+    const label = path?.getAttribute("aria-label")?.split("—").at(0)?.trim().toLowerCase().replaceAll(" ", "-");
     if (!path || !label) return;
     setActiveMapState(label);
     setSelectedMapState(event.currentTarget, path);
   };
   const handleMapKeyDown = (event: ReactKeyboardEvent<SVGSVGElement>) => {
     if (event.key !== "Enter" && event.key !== " ") return;
-    const path = (event.target as Element).closest("path[aria-label]");
+    const path = (event.target as Element).closest<SVGPathElement>("path[aria-label]");
     if (!path) return;
     event.preventDefault();
     const svg = (event.currentTarget as SVGSVGElement);
-    const label = path.getAttribute("aria-label")?.split("—")[0].trim().toLowerCase().replaceAll(" ", "-");
+    const label = path.getAttribute("aria-label")?.split("—").at(0)?.trim().toLowerCase().replaceAll(" ", "-");
     if (label) setActiveMapState(label);
-    setSelectedMapState(svg, path as SVGPathElement);
+    setSelectedMapState(svg, path);
   };
   return (
     <section id="destinations">
