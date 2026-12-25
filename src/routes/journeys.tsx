@@ -228,20 +228,23 @@ function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
-function ImportedSectionArunachalItinerary() {
+function ImportedSectionArunachalItinerary({ state, selectedTrips, onToggleTrip }: { state?: string; selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
   return (
     <section className="catalogue" style={{ paddingTop: "clamp(28px, 4vw, 44px)" }} id="catalogue">
       <div className="wrap">
         <div className={"\x66ilter-row items-center [gap:0.5rem]"} role="group" aria-label="Filter journeys by state">
           <span className="lbl min-w-[52px] uppercase [font-size:0.7rem] [letter-spacing:0.12em]">State</span>
-          <a className="chip active [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" href="#">All</a>
-          <a className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" href="?state=assam">Assam</a>
-          <a className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" href="?state=meghalaya">Meghalaya</a>
-          <a className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" href="?state=arunachal">Arunachal Pradesh</a>
+          <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (!state ? " active" : "")} to="/journeys" search={{}}>All</Link>
+          <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "assam" ? " active" : "")} to="/journeys" search={{ state: "assam" }}>Assam</Link>
+          <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "meghalaya" ? " active" : "")} to="/journeys" search={{ state: "meghalaya" }}>Meghalaya</Link>
+          <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "arunachal" ? " active" : "")} to="/journeys" search={{ state: "arunachal" }}>Arunachal Pradesh</Link>
         </div>
-        <p className="count [font-size:0.86rem] [font-weight:600]"><strong>4</strong> journeys</p>
+        {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "journey" : "journeys"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(onToggleTrip)}>Clear</button></div>}
+        {state && <p className="filter-result-note" aria-live="polite">Showing {state === "assam" ? "journeys that include Assam" : state === "meghalaya" ? "journeys that include Meghalaya" : "journeys that include Arunachal Pradesh"}.</p>}
+        <p className="count [font-size:0.86rem] [font-weight:600]"><strong>{state === "assam" ? 4 : state === "meghalaya" ? 1 : state === "arunachal" ? 3 : 4}</strong> journeys</p>
         <div className="trip-grid gap-[1.4rem]">
-          <article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
+          {(!state || state === "arunachal" || state === "assam") && (
+<article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
             <div className="trip-media tm-mix items-end aspect-[16/10]">
               <img style={{ position: "absolute", inset: "0px", width: "100%", height: "100%", objectFit: "cover", zIndex: "0" }} src="/site-assets/992b65b44b80a459.jpg" alt="Arunachal Itinerary" loading="lazy" />
               <span className="badge rounded-[999px] relative [background:rgba(230,221,201,0.92)] [font-size:0.72rem] [z-index:2]">9 days / 8 nights</span>
@@ -276,13 +279,15 @@ function ImportedSectionArunachalItinerary() {
                   <span className="amt [letter-spacing:-0.02em]" style={{ fontSize: "1rem" }}>On request</span>
                 </div>
                 <div className="trip-actions [gap:0.5rem]">
-                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Arunachal Itinerary")} onClick={() => onToggleTrip("Arunachal Itinerary")}>{selectedTrips.includes("Arunachal Itinerary") ? "Added to trip" : "Add to trip"}</button>
                   <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/arunachal-itinerary">View journey</a>
                 </div>
               </div>
             </div>
           </article>
-          <article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
+)}
+          {(!state || state === "assam") && (
+<article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
             <div className="trip-media tm-assam items-end aspect-[16/10]">
               <img style={{ position: "absolute", inset: "0px", width: "100%", height: "100%", objectFit: "cover", zIndex: "0" }} src="/site-assets/b700371447425bb6.webp" alt="Assam Itinerary" loading="lazy" />
               <span className="badge rounded-[999px] relative [background:rgba(230,221,201,0.92)] [font-size:0.72rem] [z-index:2]">10 days / 9 nights</span>
@@ -317,13 +322,15 @@ function ImportedSectionArunachalItinerary() {
                   <span className="amt [letter-spacing:-0.02em]" style={{ fontSize: "1rem" }}>On request</span>
                 </div>
                 <div className="trip-actions [gap:0.5rem]">
-                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Assam Itinerary")} onClick={() => onToggleTrip("Assam Itinerary")}>{selectedTrips.includes("Assam Itinerary") ? "Added to trip" : "Add to trip"}</button>
                   <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/assam-itinerary">View journey</a>
                 </div>
               </div>
             </div>
           </article>
-          <article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
+)}
+          {(!state || state === "assam" || state === "meghalaya") && (
+<article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
             <div className="trip-media tm-mix items-end aspect-[16/10]">
               <img style={{ position: "absolute", inset: "0px", width: "100%", height: "100%", objectFit: "cover", zIndex: "0" }} src="/site-assets/d486d74a315252c5.jpg" alt="Meghalaya – Assam Itinerary" loading="lazy" />
               <span className="badge rounded-[999px] relative [background:rgba(230,221,201,0.92)] [font-size:0.72rem] [z-index:2]">9 days / 8 nights</span>
@@ -358,13 +365,15 @@ function ImportedSectionArunachalItinerary() {
                   <span className="amt [letter-spacing:-0.02em]" style={{ fontSize: "1rem" }}>On request</span>
                 </div>
                 <div className="trip-actions [gap:0.5rem]">
-                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Meghalaya – Assam Itinerary")} onClick={() => onToggleTrip("Meghalaya – Assam Itinerary")}>{selectedTrips.includes("Meghalaya – Assam Itinerary") ? "Added to trip" : "Add to trip"}</button>
                   <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/meghalaya-assam-itinerary">View journey</a>
                 </div>
               </div>
             </div>
           </article>
-          <article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
+)}
+          {(!state || state === "arunachal" || state === "assam") && (
+<article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">
             <div className="trip-media tm-mix items-end aspect-[16/10]">
               <img style={{ position: "absolute", inset: "0px", width: "100%", height: "100%", objectFit: "cover", zIndex: "0" }} src="/site-assets/be999784708ea33f.webp" alt="Arunachal – Assam Itinerary" loading="lazy" />
               <span className="badge rounded-[999px] relative [background:rgba(230,221,201,0.92)] [font-size:0.72rem] [z-index:2]">9 days / 8 nights</span>
@@ -399,12 +408,13 @@ function ImportedSectionArunachalItinerary() {
                   <span className="amt [letter-spacing:-0.02em]" style={{ fontSize: "1rem" }}>On request</span>
                 </div>
                 <div className="trip-actions [gap:0.5rem]">
-                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                  <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Arunachal – Assam Itinerary")} onClick={() => onToggleTrip("Arunachal – Assam Itinerary")}>{selectedTrips.includes("Arunachal – Assam Itinerary") ? "Added to trip" : "Add to trip"}</button>
                   <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/arunachal-assam-itinerary">View journey</a>
                 </div>
               </div>
             </div>
           </article>
+)}
         </div>
       </div>
     </section>

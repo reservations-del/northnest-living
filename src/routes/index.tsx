@@ -245,7 +245,7 @@ function ImportedSectionSevenStatesKnownDeeply() {
   );
 }
 
-function ImportedSectionSignatureJourneys() {
+function ImportedSectionSignatureJourneys({ selectedTrips, onToggleTrip }: { selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
   return (
     <section id="journeys">
       <div className="wrap">
@@ -253,6 +253,7 @@ function ImportedSectionSignatureJourneys() {
           <h2>Signature Journeys</h2>
           <p>Every card shows what most operators hide, duration, season, difficulty and who it suits, so you can decide before you ever write to us.</p>
         </div>
+        {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "journey" : "journeys"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(onToggleTrip)}>Clear</button></div>}
         <div className="trip-grid">
           <article className={"trip-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="trip-media items-end aspect-[16/10]">
@@ -282,7 +283,7 @@ function ImportedSectionSignatureJourneys() {
                 </div>
               </div>
               <div className="trip-foot items-center gap-[0.8rem] justify-between">
-                <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Arunachal Itinerary")} onClick={() => onToggleTrip("Arunachal Itinerary")}>{selectedTrips.includes("Arunachal Itinerary") ? "Added to trip" : "Add to trip"}</button>
                 <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/arunachal-itinerary">View journey</a>
               </div>
             </div>
@@ -315,7 +316,7 @@ function ImportedSectionSignatureJourneys() {
                 </div>
               </div>
               <div className="trip-foot items-center gap-[0.8rem] justify-between">
-                <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Assam Itinerary")} onClick={() => onToggleTrip("Assam Itinerary")}>{selectedTrips.includes("Assam Itinerary") ? "Added to trip" : "Add to trip"}</button>
                 <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/assam-itinerary">View journey</a>
               </div>
             </div>
@@ -348,7 +349,7 @@ function ImportedSectionSignatureJourneys() {
                 </div>
               </div>
               <div className="trip-foot items-center gap-[0.8rem] justify-between">
-                <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Meghalaya – Assam Itinerary")} onClick={() => onToggleTrip("Meghalaya – Assam Itinerary")}>{selectedTrips.includes("Meghalaya – Assam Itinerary") ? "Added to trip" : "Add to trip"}</button>
                 <a className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/journeys/meghalaya-assam-itinerary">View journey</a>
               </div>
             </div>

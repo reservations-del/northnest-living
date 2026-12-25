@@ -148,13 +148,15 @@ function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
-function ImportedSection() {
+function ImportedSection({ state, selectedTrips, onToggleTrip }: { state?: string; selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
   return (
     <section className="escapes-body">
       <div className="wrap">
-        <p className="count [font-size:0.86rem] [font-weight:600]"><strong>42</strong> destinations</p>
+        <p className="count [font-size:0.86rem] [font-weight:600]"><strong>{state === "arunachal" ? 16 : state === "assam" ? 13 : state === "meghalaya" ? 9 : state === "nagaland" ? 4 : 42}</strong> destinations</p>
+        {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "experience" : "experiences"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(onToggleTrip)}>Clear</button></div>}
         <div className="escape-grid gap-[1.4rem]">
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/e7a6baffd0f6fba6.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Tawang, Arunachal Pradesh</span>
@@ -175,11 +177,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/855577ff-8eee-49ec-a63c-87339f433d37">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("A Day at Tawang")} onClick={() => onToggleTrip("A Day at Tawang")}>{selectedTrips.includes("A Day at Tawang") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/817fe3370915ebcb.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Tawang, Arunachal Pradesh</span>
@@ -200,11 +204,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/3ad85b43-e13b-42c1-8b51-30217ebe87c5">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Bum La Pass")} onClick={() => onToggleTrip("Bum La Pass")}>{selectedTrips.includes("Bum La Pass") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/b7d2712949a045a2.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -223,11 +229,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/4a5b7165-db18-4ace-b47c-ced1e55de510">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Chug Valley experience")} onClick={() => onToggleTrip("Chug Valley experience")}>{selectedTrips.includes("Chug Valley experience") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/a79cf4f3e4e51175.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -248,11 +256,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/ebc657b7-84f2-4da7-b898-86f29033b1ed">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Dirang Village experience")} onClick={() => onToggleTrip("Dirang Village experience")}>{selectedTrips.includes("Dirang Village experience") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/7f31c749dc25bac5.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -273,11 +283,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/9370b7af-ac4d-47c4-ba95-15e3815ce970">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Eaglenest Sanctuary")} onClick={() => onToggleTrip("Eaglenest Sanctuary")}>{selectedTrips.includes("Eaglenest Sanctuary") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/38b4d868e9b8acb6.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -294,11 +306,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/9b80e7a2-fa27-4279-b0f4-4f59d052930b">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Gonkarla Lake")} onClick={() => onToggleTrip("Gonkarla Lake")}>{selectedTrips.includes("Gonkarla Lake") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/5bb8db9697a962b7.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -319,11 +333,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/2d24050e-2fd9-44d1-ba78-b83634d0be2c">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Jang Village experience")} onClick={() => onToggleTrip("Jang Village experience")}>{selectedTrips.includes("Jang Village experience") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/8db5ce6206b346a9.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -340,11 +356,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/913ae6a7-b713-4c6a-97cf-9297f6d6f375">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Jithang Valley Trek")} onClick={() => onToggleTrip("Jithang Valley Trek")}>{selectedTrips.includes("Jithang Valley Trek") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/5521aa15e7657d9f.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Tawang, Arunachal Pradesh</span>
@@ -362,11 +380,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/b8e8e218-b460-4edb-8fb6-2f6cc74de721">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Khinzamani - The Holy tree of Dalai Lama")} onClick={() => onToggleTrip("Khinzamani - The Holy tree of Dalai Lama")}>{selectedTrips.includes("Khinzamani - The Holy tree of Dalai Lama") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/16d16dce99865974.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -385,11 +405,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/7e8330ac-9683-4159-a036-a58f2ade8a91">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Mago Valley")} onClick={() => onToggleTrip("Mago Valley")}>{selectedTrips.includes("Mago Valley") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/15778614262df1cc.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -406,11 +428,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/71452196-5880-4e2a-a849-3f590e88e29f">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Mandala Top")} onClick={() => onToggleTrip("Mandala Top")}>{selectedTrips.includes("Mandala Top") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/1bb7d82a2dda97c1.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Seijosa, Arunachal Pradesh</span>
@@ -429,11 +453,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/0f8a4e6d-24ca-4e1f-8540-088aaa9e1bbb">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Pakke Tiger Reserve")} onClick={() => onToggleTrip("Pakke Tiger Reserve")}>{selectedTrips.includes("Pakke Tiger Reserve") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/35da12d96567db46.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -454,11 +480,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/d36ef093-345f-4f56-bf71-3294ebd03cfe">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Sangti Valley")} onClick={() => onToggleTrip("Sangti Valley")}>{selectedTrips.includes("Sangti Valley") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/b602da29982a64dc.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -476,11 +504,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/22b9a5d9-0c45-4045-ab78-b3434e038bc8">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Shergaon")} onClick={() => onToggleTrip("Shergaon")}>{selectedTrips.includes("Shergaon") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/9e97c4cea1666add.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Kameng, Arunachal Pradesh</span>
@@ -501,11 +531,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/c520911f-50e4-4c6a-aeaa-2371797ed788">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Thembang Village")} onClick={() => onToggleTrip("Thembang Village")}>{selectedTrips.includes("Thembang Village") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "arunachal") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/8b029fa6a95cc6eb.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Tawang, Arunachal Pradesh</span>
@@ -527,11 +559,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/e9568021-7233-4f58-9a4f-589c128908a6">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Zemithang Village")} onClick={() => onToggleTrip("Zemithang Village")}>{selectedTrips.includes("Zemithang Village") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/29893fb7ce39ed9b.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Majuli, Assam</span>
@@ -547,11 +581,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/ad5e1ae7-69e5-4059-bd1d-a80e164fc42f">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Cultural Arts of Majuli")} onClick={() => onToggleTrip("Cultural Arts of Majuli")}>{selectedTrips.includes("Cultural Arts of Majuli") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/fb695b6f32cc73b1.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Jorhat, Assam</span>
@@ -569,11 +605,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/c51710f4-2534-4626-bbef-637fc8fa3c7e">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Hoolock Gibbon Sanctuary")} onClick={() => onToggleTrip("Hoolock Gibbon Sanctuary")}>{selectedTrips.includes("Hoolock Gibbon Sanctuary") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/e5d0e72787986145.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Guwahati, Assam</span>
@@ -589,11 +627,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/bc53472c-9948-420c-b5fd-175caf6d22a1">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Kamakhya Temple Run")} onClick={() => onToggleTrip("Kamakhya Temple Run")}>{selectedTrips.includes("Kamakhya Temple Run") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/b45343ae1ec56320.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Golaghat, Assam</span>
@@ -614,11 +654,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/187958bd-c68f-47fe-aa5c-34912aa59f5d">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Karbi cultural expereince")} onClick={() => onToggleTrip("Karbi cultural expereince")}>{selectedTrips.includes("Karbi cultural expereince") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/2e6aa42538c52148.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Golaghat, Assam</span>
@@ -636,11 +678,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/f9121de3-7569-4b39-a80e-648ce6f52135">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Kaziranga Jeep Safari")} onClick={() => onToggleTrip("Kaziranga Jeep Safari")}>{selectedTrips.includes("Kaziranga Jeep Safari") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/cd4d0fe66e69d1c5.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Sonitpur, Assam</span>
@@ -657,11 +701,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/cd3c9336-98cc-4ae8-ad7f-56c409b7ea54">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Leisure Rafting in Nameri National Park")} onClick={() => onToggleTrip("Leisure Rafting in Nameri National Park")}>{selectedTrips.includes("Leisure Rafting in Nameri National Park") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/3a3ccf5bd72e8b81.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Nameri, Assam</span>
@@ -679,11 +725,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/b7cc595c-9edf-478a-a564-1548571d27ec">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Nameri Forest Walk")} onClick={() => onToggleTrip("Nameri Forest Walk")}>{selectedTrips.includes("Nameri Forest Walk") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/0314e50248704f60.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Guwahati, Assam</span>
@@ -700,11 +748,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/9f25670f-1a48-470b-8c45-b4ee657aa894">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Pobitora Wildlife Sanctuary")} onClick={() => onToggleTrip("Pobitora Wildlife Sanctuary")}>{selectedTrips.includes("Pobitora Wildlife Sanctuary") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/6c5e5fc0391cb538.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Sonitpur, Assam</span>
@@ -722,11 +772,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/f2c39d7c-7c5d-4c15-800c-ee6f48466c56">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("River Dolphin Boat Safari")} onClick={() => onToggleTrip("River Dolphin Boat Safari")}>{selectedTrips.includes("River Dolphin Boat Safari") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/ed49a44a5825291f.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Chirang, Assam</span>
@@ -743,11 +795,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/66f4e8e3-f349-4602-82aa-47fa0e8cbe4c">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Safari at Manas National Park")} onClick={() => onToggleTrip("Safari at Manas National Park")}>{selectedTrips.includes("Safari at Manas National Park") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/1ca677c411110ad8.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Sivasagar, Assam</span>
@@ -763,11 +817,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/71c47d16-02bc-45a7-bf40-cbf7d8ccb33f">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Sivasagar: History of Ahom kingdom & Archeological sites")} onClick={() => onToggleTrip("Sivasagar: History of Ahom kingdom & Archeological sites")}>{selectedTrips.includes("Sivasagar: History of Ahom kingdom & Archeological sites") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/6611bfea46e7e415.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Assam</span>
@@ -783,11 +839,13 @@ function ImportedSection() {
                   <span>Under 2 hours</span>
                   <a href="/journeys/8eca34cc-40b9-4f2e-9fdd-2d919dd38aa9">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Teas of Assam")} onClick={() => onToggleTrip("Teas of Assam")}>{selectedTrips.includes("Teas of Assam") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "assam") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/178d309f684a9df5.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Majuli, Assam</span>
@@ -803,11 +861,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/68ea59c4-a039-452b-9c1a-04660a509fcf">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Village visit in Majuli Island")} onClick={() => onToggleTrip("Village visit in Majuli Island")}>{selectedTrips.includes("Village visit in Majuli Island") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/7255138024db0ffb.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -823,11 +883,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/87cac0d8-48da-4283-be0b-c38370f5dadb">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Arwah Caves")} onClick={() => onToggleTrip("Arwah Caves")}>{selectedTrips.includes("Arwah Caves") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/c78deb8c7739e1c8.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">West Jaintia Hills, Meghalaya</span>
@@ -843,11 +905,13 @@ function ImportedSection() {
                   <span>Under 2 hours</span>
                   <a href="/journeys/645f6228-5a1c-4d5b-9b26-881aa693fe50">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Boating in the crystal clear waters of Dawki")} onClick={() => onToggleTrip("Boating in the crystal clear waters of Dawki")}>{selectedTrips.includes("Boating in the crystal clear waters of Dawki") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/c42d90cbf535c83a.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -859,11 +923,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/511ebb19-4326-4e40-a07f-c62fbfa4be07">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Khasi Local Music")} onClick={() => onToggleTrip("Khasi Local Music")}>{selectedTrips.includes("Khasi Local Music") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/448b814dd85e66d1.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Jaintia Hills, Meghalaya</span>
@@ -878,11 +944,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/91500205-3222-45f7-9b28-77038976855c">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Krem Chympe")} onClick={() => onToggleTrip("Krem Chympe")}>{selectedTrips.includes("Krem Chympe") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/075b11a41712512d.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -897,11 +965,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/cdc95ed9-284b-4d01-9db8-e5ab378e0dbf">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Mawlyngbna water escape")} onClick={() => onToggleTrip("Mawlyngbna water escape")}>{selectedTrips.includes("Mawlyngbna water escape") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/d5d2eaac85235906.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -917,11 +987,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/6e3a2d7e-9e61-48d3-8415-9edbdee7e29a">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Mawphlang Sacred Grove")} onClick={() => onToggleTrip("Mawphlang Sacred Grove")}>{selectedTrips.includes("Mawphlang Sacred Grove") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/e0f0e86935279d80.jpg\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -937,11 +1009,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/8644566b-74da-4e83-aa56-d8d2c7adfe5b">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Nongriat Living root bridge trek")} onClick={() => onToggleTrip("Nongriat Living root bridge trek")}>{selectedTrips.includes("Nongriat Living root bridge trek") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/6ec28af4ddced0ab.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -954,11 +1028,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/87e4cb53-4f2f-41e1-b8d5-e0d55c2a8c83">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Offbeat Waterfalls and Picnic in Sohra")} onClick={() => onToggleTrip("Offbeat Waterfalls and Picnic in Sohra")}>{selectedTrips.includes("Offbeat Waterfalls and Picnic in Sohra") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "meghalaya") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/0f81bd500f26474d.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">East Khasi Hills, Meghalaya</span>
@@ -973,11 +1049,13 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/222d6e98-f964-4957-93c1-89650bb825c4">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Rangthylliang Living root bridge")} onClick={() => onToggleTrip("Rangthylliang Living root bridge")}>{selectedTrips.includes("Rangthylliang Living root bridge") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "nagaland") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/fa2a8065de2a2c11.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Kohima, Nagaland</span>
@@ -992,11 +1070,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/7aefd397-47bd-4511-8a1f-f846de54c227">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("A day in Kohima")} onClick={() => onToggleTrip("A day in Kohima")}>{selectedTrips.includes("A day in Kohima") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "nagaland") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/96b0e3ff45679f50.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Kohima, Nagaland</span>
@@ -1011,11 +1091,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/14cdbbf9-068e-4d4f-9adc-b817a6d3db5f">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Dzukhou valley trek")} onClick={() => onToggleTrip("Dzukhou valley trek")}>{selectedTrips.includes("Dzukhou valley trek") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "nagaland") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/46d82ebf2ece08ab.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Phek, Nagaland</span>
@@ -1030,11 +1112,13 @@ function ImportedSection() {
                   <span>Full day (5-8 hours)</span>
                   <a href="/journeys/19d6d2f1-9521-4d6c-8cf6-52ca38b72733">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Kapamodzu Peak")} onClick={() => onToggleTrip("Kapamodzu Peak")}>{selectedTrips.includes("Kapamodzu Peak") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
-          <article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
+)}
+          {(!state || state === "nagaland") && (
+<article className={"escape-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="escape-media aspect-[16/10] relative" style={{ backgroundImage: "url(\"/site-assets/d4ffe383fbdafaab.webp\")" }} />
             <div className="escape-info flex-1 flex-col">
               <span className="uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [letter-spacing:0.06em]">Kohima, Nagaland</span>
@@ -1050,10 +1134,11 @@ function ImportedSection() {
                   <span>Half day (2-4 hours)</span>
                   <a href="/journeys/446bdced-d635-473a-9111-0006dbadb9b8">Details</a>
                 </div>
-                <button className="btn btn-primary items-center rounded-[999px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed="false">Add to trip</button>
+                <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button" aria-pressed={selectedTrips.includes("Wild flavours of Nagaland")} onClick={() => onToggleTrip("Wild flavours of Nagaland")}>{selectedTrips.includes("Wild flavours of Nagaland") ? "Added to trip" : "Add to trip"}</button>
               </div>
             </div>
           </article>
+)}
         </div>
       </div>
     </section>
