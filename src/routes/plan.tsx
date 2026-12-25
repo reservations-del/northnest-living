@@ -156,146 +156,337 @@ function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
-function ImportedSectionTellUsAboutYour() {
+function ImportedSectionTellUsAboutYour({ selectedJourneys }: { selectedJourneys: string[] }) {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<TripAnswers>({ states: [], interests: [], country: "", message: "" });
+  const [selectedTrips, setSelectedTrips] = useState(selectedJourneys);
+  const [calendarMonth, setCalendarMonth] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const [formError, setFormError] = useState("");
+  const [formSuccess, setFormSuccess] = useState("");
+  const request = useTravelEnquiry();
+
+  const stepNames = ["Trip", "Where", "Who", "When", "Days", "You"];
+  const tripTypes = [
+    "Custom private journey",
+    "Join a small-group set departure",
+    "Destination day trip (a day or two)",
+    "B2B / travel-agent partnership",
+    "I'm not sure yet",
+  ] as const;
+  const states = ["Assam", "Meghalaya", "Nagaland", "Arunachal"] as const;
+  const interests = ["Wildlife & birding", "Culture & heritage", "Trekking & outdoors", "Food", "Slow & restorative", "Festivals"] as const;
+  const budgets = [
+    "Under $1,500 / ₹1.25L",
+    "$1,500–2,500 / ₹1.25–2L",
+    "$2,500–4,000 / ₹2–3.3L",
+    "$4,000+ / ₹3.3L+",
+    "Prefer not to say",
+  ] as const;
+
+  function updateAnswer<K extends keyof TripAnswers>(key: K, value: TripAnswers[K]) {
+    setAnswers((current) => ({ ...current, [key]: value }));
+    setFormError("");
+  }
+
+  function updateDates(dates: NonNullable<TripAnswers["dates"]>) {
+    updateAnswer("dates", dates);
+  }
+
+  function toggleState(value: (typeof states)[number] | "Not sure, guide me") {
+    if (value === "Not sure, guide me") {
+      updateAnswer("states", answers.states.includes(value) ? [] : [value]);
+      return;
+    }
+    const current = answers.states.filter((state) => state !== "Not sure, guide me");
+    updateAnswer("states", current.includes(value) ? current.filter((state) => state !== value) : [...current, value]);
+  }
+
+  function toggleInterest(value: (typeof interests)[number]) {
+    const current = answers.interests ?? [];
+    updateAnswer("interests", current.includes(value) ? current.filter((interest) => interest !== value) : [...current, value]);
+  }
+
+  function moveStep(skip = false) {
+    setFormError("");
+    if (!skip && step === 0 && !answers.tripType) {
+      setFormError("Choose a trip type, or skip this question.");
+      return;
+    }
+    if (!skip && step === 2 && !answers.partySize) {
+      setFormError("Pick a group size to continue.");
+      return;
+    }
+    if (!skip && step === 3 && !answers.dates?.flexible && !(answers.dates?.startDate && answers.dates?.endDate)) {
+      setFormError("Choose a first and last day, or let us know your dates are flexible.");
+      return;
+    }
+    setStep((current) => Math.min(current + 1, 5));
+  }
+
+  function selectCalendarDate(date: Date) {
+    const selected = answers.dates;
+    const value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    if (!selected?.startDate || selected.endDate || value < selected.startDate) {
+      updateDates({ startDate: value, flexible: false });
+    } else {
+      updateDates({ startDate: selected.startDate, endDate: value, flexible: false });
+    }
+  }
+
+  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormError("");
+    setFormSuccess("");
+    const submitted = new FormData(event.currentTarget);
+    const website = String(submitted.get("website") ?? "");
+    const payload = {
+      requestType: "trip_planning" as const,
+      name: String(submitted.get("name") ?? ""),
+      email: String(submitted.get("email") ?? ""),
+      phone: String(submitted.get("phone") ?? ""),
+      answers,
+      selectedJourneys: selectedTrips,
+      contactConsent: submitted.get("contactConsent") === "on",
+      website,
+    };
+    const validated = z.object({
+      name: z.string().trim().min(1, "Enter your name.").max(100, "Name must be 100 characters or fewer."),
+      email: z.string().trim().email("Enter a valid email address.").max(254),
+      phone: z.string().trim().max(40, "Phone numbers must be 40 characters or fewer.").regex(/^[0-9+(). -]*$/, "Use numbers and standard phone punctuation only."),
+    }).safeParse(payload);
+    if (!validated.success) {
+      setFormError(validated.error.issues[0]?.message ?? "Check your name, email, and phone number.");
+      return;
+    }
+    if (!payload.contactConsent) {
+      setFormError("Please confirm you would like Northnest to contact you.");
+      return;
+    }
+    const result = await request.mutateAsync({ data: payload });
+    if (!result.ok) {
+      setFormError(result.message);
+      return;
+    }
+    setFormSuccess(website ? "Thank you." : "Your trip enquiry has been saved. Northnest can follow up using the contact details you provided.");
+  }
+
+  const firstDay = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1).getDay();
+  const offset = (firstDay + 6) % 7;
+  const daysInMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const startLabel = answers.dates?.startDate ?? "";
+  const endLabel = answers.dates?.endDate ?? "";
+
   return (
     <section className="plan-layout" id="form">
       <div className="wrap">
-        <div className={"\x67rid items-start gap-[clamp(28px,4vw,56px)]"}>
+        <div className={"grid items-start gap-[clamp(28px,4vw,56px)]"}>
           <div className="form-card [background:var(--mist)] [border-radius:var(--radius-lg)] [box-shadow:var(--shadow-soft)]">
-            <form noValidate>
-              <h2>Tell us about your trip</h2>
-              <p className="sub">Six quick questions, one at a time. The more you share, the sharper our first ideas.</p>
-              <div className="pw-progress">
-                <p className="pw-count uppercase [font-weight:600] [letter-spacing:0.12em]">Step 1 of 6</p>
-                <div className="pw-bar rounded-[999px] h-[6px] [background:rgba(63,95,58,0.1)] [overflow:hidden]" aria-hidden="true">
-                  <span style={{ width: "16.6667%" }} />
+            {formSuccess ? (
+              <div role="status" className="pw-submission-success">
+                <h2>Thank you.</h2>
+                <p>{formSuccess}</p>
+                {selectedTrips.length > 0 && <p>Your selected journeys: {selectedTrips.join(", ")}</p>}
+              </div>
+            ) : (
+              <form noValidate onSubmit={submitEnquiry}>
+                <h2>Tell us about your trip</h2>
+                <p className="sub">Six quick questions, one at a time. The more you share, the sharper our first ideas.</p>
+                {selectedTrips.length > 0 && (
+                  <div className="pw-selected-trips">
+                    <h3>Journeys in your trip</h3>
+                    <ul>
+                      {selectedTrips.map((title) => (
+                        <li key={title}>
+                          {title}
+                          <button type="button" aria-label={`Remove ${title} from your trip`} onClick={() => setSelectedTrips((current) => current.filter((item) => item !== title))}>×</button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className="pw-progress">
+                  <p className="pw-count uppercase font-semibold tracking-[0.12em]">Step {step + 1} of 6</p>
+                  <div className="pw-bar rounded-full h-[6px] bg-[rgba(63,95,58,0.1)] overflow-hidden" aria-hidden="true">
+                    <span style={{ width: `${((step + 1) / 6) * 100}%` }} />
+                  </div>
+                  <ol className="pw-steps list-none">
+                    {stepNames.map((name, index) => (
+                      <li key={name}>
+                        <button type="button" className={index < step ? "is-done" : ""} aria-current={index === step ? "step" : undefined} disabled={index > step} onClick={() => setStep(index)}>
+                          <span className="pw-dot rounded-full h-[26px] place-items-center w-[26px]">{index < step ? "✓" : index + 1}</span>
+                          <span className="pw-label">{name}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-                <ol className="pw-steps list-none [gap:0.25rem]">
-                  <li>
-                    <button type="button" aria-current="step">
-                      <span className="pw-dot rounded-[50%] h-[26px] place-items-center w-[26px] [background:var(--gold)] [box-shadow:rgba(199,154,59,0.2)_0px_0px_0px_4px] [color:var(--cream)] [font-size:0.75rem] [font-weight:600] [transition:0.25s]">1</span>
-                      <span className="pw-label [color:var(--green-deep)] [font-size:0.72rem] [font-weight:600]">Trip</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" className="" disabled>
-                      <span className="pw-dot rounded-[50%] h-[26px] place-items-center w-[26px] [background:rgba(63,95,58,0.08)] [color:var(--green-deep)] [font-size:0.75rem] [font-weight:600] [transition:0.25s]">2</span>
-                      <span className="pw-label [font-size:0.72rem] [font-weight:600]">Where</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" className="" disabled>
-                      <span className="pw-dot rounded-[50%] h-[26px] place-items-center w-[26px] [background:rgba(63,95,58,0.08)] [color:var(--green-deep)] [font-size:0.75rem] [font-weight:600] [transition:0.25s]">3</span>
-                      <span className="pw-label [font-size:0.72rem] [font-weight:600]">Who</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" className="" disabled>
-                      <span className="pw-dot rounded-[50%] h-[26px] place-items-center w-[26px] [background:rgba(63,95,58,0.08)] [color:var(--green-deep)] [font-size:0.75rem] [font-weight:600] [transition:0.25s]">4</span>
-                      <span className="pw-label [font-size:0.72rem] [font-weight:600]">When</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" className="" disabled>
-                      <span className="pw-dot rounded-[50%] h-[26px] place-items-center w-[26px] [background:rgba(63,95,58,0.08)] [color:var(--green-deep)] [font-size:0.75rem] [font-weight:600] [transition:0.25s]">5</span>
-                      <span className="pw-label [font-size:0.72rem] [font-weight:600]">Days</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" className="" disabled>
-                      <span className="pw-dot rounded-[50%] h-[26px] place-items-center w-[26px] [background:rgba(63,95,58,0.08)] [color:var(--green-deep)] [font-size:0.75rem] [font-weight:600] [transition:0.25s]">6</span>
-                      <span className="pw-label [font-size:0.72rem] [font-weight:600]">You</span>
-                    </button>
-                  </li>
-                </ol>
-              </div>
-              <div className="pw-step min-h-[180px]">
-                <div className="pw-q">
-                  <h3 tabIndex={-1}>What kind of trip are you after?</h3>
+
+                <div className="pw-step min-h-[180px]" key={step}>
+                  {step === 0 && (
+                    <div className="pw-q">
+                      <h3 tabIndex={-1}>What kind of trip are you after?</h3>
+                      <div className="pw-options gap-[0.6rem]">
+                        {tripTypes.map((choice) => (
+                          <button key={choice} className={`pw-option text-left${answers.tripType === choice ? " is-on" : ""}`} type="button" aria-pressed={answers.tripType === choice} onClick={() => updateAnswer("tripType", choice)}>{choice}</button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {step === 1 && (
+                    <div className="pw-q">
+                      <h3 tabIndex={-1}>Which states are calling you?</h3>
+                      <p className="pw-hint">(pick any)</p>
+                      <div className="pw-options gap-[0.6rem]">
+                        {([...states, "Not sure, guide me"] as const).map((state) => (
+                          <button key={state} className={`pw-option text-left${answers.states.includes(state) ? " is-on" : ""}`} type="button" aria-pressed={answers.states.includes(state)} onClick={() => toggleState(state)}>{state}</button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {step === 2 && (
+                    <div className="pw-q">
+                      <h3 tabIndex={-1}>How many of you are travelling?</h3>
+                      <p className="pw-hint">Count everyone, including you.</p>
+                      <div className="pw-sizes">
+                        {[1, 2, 3, 4, 5, 6, 7].map((size) => (
+                          <button key={size} className={`pw-size${answers.partySize === size ? " is-on" : ""}`} type="button" aria-pressed={answers.partySize === size} onClick={() => updateAnswer("partySize", size)}>{size}</button>
+                        ))}
+                        <button className={`pw-size pw-size-custom${answers.partySize !== undefined && answers.partySize > 7 ? " is-on" : ""}`} type="button" aria-pressed={answers.partySize !== undefined && answers.partySize > 7} onClick={() => updateAnswer("partySize", 8)}>More</button>
+                      </div>
+                      {answers.partySize !== undefined && answers.partySize > 7 && (
+                        <label className="pw-custom block">
+                          Group size
+                          <input aria-label="Group size" type="number" min="8" max="100" value={answers.partySize} onChange={(event) => updateAnswer("partySize", Number(event.currentTarget.value))} />
+                        </label>
+                      )}
+                    </div>
+                  )}
+
+                  {step === 3 && (
+                    <div className="pw-q">
+                      <h3 tabIndex={-1}>When would you like to go?</h3>
+                      <p className="pw-hint">Tap your first day, then your last. We'll confirm availability when we reply.</p>
+                      <div className="cal">
+                        <button className="cal-nav cal-prev" type="button" aria-label="Previous month" disabled={calendarMonth.getFullYear() === today.getFullYear() && calendarMonth.getMonth() <= today.getMonth()} onClick={() => setCalendarMonth((month) => new Date(month.getFullYear(), month.getMonth() - 1, 1))}>‹</button>
+                        <button className="cal-nav cal-next" type="button" aria-label="Next month" onClick={() => setCalendarMonth((month) => new Date(month.getFullYear(), month.getMonth() + 1, 1))}>›</button>
+                        <div className="cal-months">
+                          <div className="cal-month">
+                            <p className="cal-title">{calendarMonth.toLocaleDateString("en", { month: "long", year: "numeric" })}</p>
+                            <div className="cal-grid">
+                              {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) => <span className="cal-wd" key={day}>{day}</span>)}
+                              {Array.from({ length: offset }, (_, index) => <span className="cal-empty" key={`empty-${index}`} />)}
+                              {Array.from({ length: daysInMonth }, (_, index) => {
+                                const date = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), index + 1);
+                                const value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+                                const isOff = date < today;
+                                const isStart = value === startLabel;
+                                const isEnd = value === endLabel;
+                                const inRange = Boolean(startLabel && endLabel && value > startLabel && value < endLabel);
+                                return <button key={value} className={`cal-day${isOff ? " is-off" : ""}${isStart ? " is-start" : ""}${isEnd ? " is-end" : ""}${inRange ? " in-range" : ""}`} type="button" aria-label={date.toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" })} aria-pressed={isStart || isEnd} disabled={isOff} onClick={() => selectCalendarDate(date)}>{index + 1}</button>;
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <p className="pw-picked">{startLabel ? <>{startLabel}{endLabel ? ` – ${endLabel}` : " — choose your last day"}</> : "Select dates to begin"}</p>
+                      <button className={`pw-flex${answers.dates?.flexible ? " is-on" : ""}`} type="button" aria-pressed={answers.dates?.flexible ?? false} onClick={() => updateDates({ flexible: !answers.dates?.flexible })}>My dates are flexible</button>
+                    </div>
+                  )}
+
+                  {step === 4 && (
+                    <div className="pw-q">
+                      <h3 tabIndex={-1}>What should the days be full of?</h3>
+                      <p className="pw-hint">(pick any)</p>
+                      <div className="pw-options gap-[0.6rem]">
+                        {interests.map((interest) => (
+                          <button key={interest} className={`pw-option text-left${answers.interests?.includes(interest) ? " is-on" : ""}`} type="button" aria-pressed={answers.interests?.includes(interest) ?? false} onClick={() => toggleInterest(interest)}>{interest}</button>
+                        ))}
+                      </div>
+                      <p className="pw-sublabel">Budget guide, per person (optional)</p>
+                      <div className="pw-options gap-[0.6rem]">
+                        {budgets.map((budget) => (
+                          <button key={budget} className={`pw-option text-left${answers.budget === budget ? " is-on" : ""}`} type="button" aria-pressed={answers.budget === budget} onClick={() => updateAnswer("budget", budget)}>{budget}</button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {step === 5 && (
+                    <div className="pw-q">
+                      <h3 tabIndex={-1}>Last step: where should we send ideas?</h3>
+                      <div className="pw-recap">
+                        <p>Your trip so far</p>
+                        <ul>
+                          {answers.tripType && <li><span>Trip</span> {answers.tripType}</li>}
+                          {answers.states.length > 0 && <li><span>States</span> {answers.states.join(", ")}</li>}
+                          {answers.partySize && <li><span>Who</span> {answers.partySize} travellers</li>}
+                          {answers.dates?.flexible && <li><span>When</span> Flexible</li>}
+                          {startLabel && endLabel && <li><span>When</span> {startLabel} – {endLabel}</li>}
+                          {answers.interests?.length ? <li><span>Days</span> {answers.interests.join(", ")}</li> : null}
+                          {answers.budget && <li><span>Budget</span> {answers.budget}</li>}
+                        </ul>
+                      </div>
+                      <label className="block" htmlFor="trip-name">Your name *</label>
+                      <input id="trip-name" name="name" type="text" placeholder="First and last" autoComplete="name" required maxLength={100} />
+                      <label className="block" htmlFor="trip-email">Email *</label>
+                      <input id="trip-email" name="email" type="email" placeholder="you@email.com" autoComplete="email" required maxLength={254} />
+                      <label className="block" htmlFor="trip-phone">Phone / WhatsApp (optional, with country code)</label>
+                      <input id="trip-phone" name="phone" type="tel" placeholder="e.g. +91 98765 43210" autoComplete="tel" maxLength={40} />
+                      <label className="block" htmlFor="trip-country">Where you're based (helps us quote in your currency)</label>
+                      <input id="trip-country" type="text" value={answers.country ?? ""} placeholder="e.g. United Kingdom / India" autoComplete="country-name" maxLength={100} onChange={(event) => updateAnswer("country", event.currentTarget.value)} />
+                      <label className="block" htmlFor="trip-message">Anything else we should know?</label>
+                      <textarea id="trip-message" value={answers.message ?? ""} placeholder="Access needs, a special occasion, must-sees, who's travelling…" maxLength={2000} onChange={(event) => updateAnswer("message", event.currentTarget.value)} />
+                      <label className="pw-consent">
+                        <input type="checkbox" name="contactConsent" required />
+                        <span>I'd like Northnest to contact me about planning this trip. * We never sell your details.</span>
+                      </label>
+                      {selectedTrips.length > 0 && <p>Selected journeys: {selectedTrips.join(", ")}</p>}
+                      <p className="pw-hint">Or message us on WhatsApp for near-term dates.</p>
+                    </div>
+                  )}
                 </div>
-                <div className="pw-options gap-[0.6rem]">
-                  <button className="pw-option text-left" type="button" aria-pressed="false">Custom private journey</button>
-                  <button className="pw-option text-left" type="button" aria-pressed="false">Join a small-group set departure</button>
-                  <button className="pw-option text-left" type="button" aria-pressed="false">Destination day trip (a day or two)</button>
-                  <button className="pw-option text-left" type="button" aria-pressed="false">B2B / travel-agent partnership</button>
-                  <button className="pw-option text-left" type="button" aria-pressed="false">I'm not sure yet</button>
+
+                <div className="absolute left-[-10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="website">Leave this empty</label>
+                  <input id="website" type="text" tabIndex={-1} autoComplete="off" name="website" />
                 </div>
-              </div>
-              <div className="left-[-10000px] absolute [height:1px] [overflow:hidden] [width:1px]" aria-hidden="true">
-                <label htmlFor="website">Leave this empty</label>
-                <input id="website" type="text" tabIndex={-1} autoComplete="off" name="website" />
-              </div>
-              <div className="form-foot pw-nav is-sticky items-center flex-wrap gap-[0.8rem] [border-top:1px_solid_var(--line)] [@media(max-width:640px),(max-height:500px)]:sticky [@media(max-width:640px),(max-height:500px)]:[background:var(--mist)] [@media(max-width:640px),(max-height:500px)]:[bottom:var(--bar-h,0px)] [@media(max-width:640px),(max-height:500px)]:[box-shadow:rgba(44,74,46,0.35)_0px_-10px_18px_-14px] [@media(max-width:640px),(max-height:500px)]:[z-index:5]">
-                <button className="btn btn-primary items-center rounded-[999px] justify-center [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="button">Continue</button>
-                <button className="pw-skip underline [background:0px_0px] [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--ink-soft)] [cursor:pointer] [font-family:inherit] [font-feature-settings:inherit] [font-kerning:inherit] [font-language-override:inherit] [font-optical-sizing:inherit] [font-size:0.85rem] [font-size-adjust:inherit] [font-stretch:inherit] [font-style:inherit] [font-variant:inherit] [font-variation-settings:inherit] [font-weight:inherit] [line-height:inherit]" type="button">Skip for now</button>
-              </div>
-            </form>
+                {formError && <p className="pw-error" role="alert">{formError}</p>}
+                <div className="form-foot pw-nav is-sticky items-center flex-wrap gap-[0.8rem] border-t border-[var(--line)]">
+                  {step > 0 && <button className="btn btn-back" type="button" onClick={() => { setStep((current) => Math.max(current - 1, 0)); setFormError(""); }}>Back</button>}
+                  {step < 5 ? (
+                    <>
+                      <button className="btn btn-primary" type="button" onClick={() => moveStep(false)}>Continue</button>
+                      {step !== 2 && <button className="pw-skip underline" type="button" onClick={() => moveStep(true)}>Skip for now</button>}
+                    </>
+                  ) : (
+                    <button className="btn btn-primary" type="submit" disabled={request.isPending}>{request.isPending ? "Sending…" : "Send my enquiry"}</button>
+                  )}
+                </div>
+              </form>
+            )}
           </div>
           <aside className="aside gap-[1.1rem] top-[94px]">
             <div className="card [background:var(--mist)] [border-radius:var(--radius)] [box-shadow:var(--shadow-soft)] [@media(max-width:960px)]:flex-1">
               <h3>What happens next</h3>
               <ul className="next-list flex-col gap-[0.9rem] list-none">
-                <li>
-                  <span className="n rounded-[50%] flex-none h-[28px] place-items-center w-[28px] [background:var(--green)] [color:var(--cream-light)] [font-family:var(--f-display),Georgia,serif] [font-size:0.8rem] [font-weight:400]">1</span>
-                  <span className="t [font-size:0.88rem]"><b>We read it properly</b>A person who knows the ground, not a bot.</span>
-                </li>
-                <li>
-                  <span className="n rounded-[50%] flex-none h-[28px] place-items-center w-[28px] [background:var(--green)] [color:var(--cream-light)] [font-family:var(--f-display),Georgia,serif] [font-size:0.8rem] [font-weight:400]">2</span>
-                  <span className="t [font-size:0.88rem]"><b>We reply within the hour</b>On WhatsApp, 9am to 9pm. First ideas, then a costed preview in your currency.</span>
-                </li>
-                <li>
-                  <span className="n rounded-[50%] flex-none h-[28px] place-items-center w-[28px] [background:var(--green)] [color:var(--cream-light)] [font-family:var(--f-display),Georgia,serif] [font-size:0.8rem] [font-weight:400]">3</span>
-                  <span className="t [font-size:0.88rem]"><b>You shape it</b>Adjust freely; reserve only when it's right.</span>
-                </li>
+                <li><span className="n rounded-full flex-none h-[28px] place-items-center w-[28px]">1</span><span className="t"><b>We read it properly</b>A person who knows the ground, not a bot.</span></li>
+                <li><span className="n rounded-full flex-none h-[28px] place-items-center w-[28px]">2</span><span className="t"><b>We reply within the hour</b>On WhatsApp, 9am to 9pm. First ideas, then a costed preview in your currency.</span></li>
+                <li><span className="n rounded-full flex-none h-[28px] place-items-center w-[28px]">3</span><span className="t"><b>You shape it</b>Adjust freely; reserve only when it's right.</span></li>
               </ul>
             </div>
-            <div className="card [background:var(--mist)] [border-radius:var(--radius)] [box-shadow:var(--shadow-soft)] [@media(max-width:960px)]:flex-1" id="contact">
+            <div className="card [background:var(--mist)] [border-radius:var(--radius)] [box-shadow:var(--shadow-soft)] [@media(max-width:960px)]:flex-1">
               <h3>Prefer to talk?</h3>
-              <div className="contact-row items-center gap-[0.8rem] [border-bottom:1px_solid_var(--line)]">
-                <div className="ic rounded-[10px] flex-none h-[38px] place-items-center w-[38px] [background:rgba(63,95,58,0.09)]">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
-                  </svg>
-                </div>
-                <div className="cx [font-size:0.86rem]">
-                  <b>WhatsApp</b>
-                  <a href="https://wa.me/919954065459?text=Hi%20Northnest%2C%20I'd%20like%20to%20plan%20a%20trip%20to%20Northeast%20India." rel="noopener noreferrer" target="_blank">Message us</a>
-                </div>
-              </div>
-              <div className="contact-row items-center gap-[0.8rem] [border-bottom:1px_solid_var(--line)]">
-                <div className="ic rounded-[10px] flex-none h-[38px] place-items-center w-[38px] [background:rgba(63,95,58,0.09)]">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 4h16v16H4z" />
-                    <path d="M22 6l-10 7L2 6" />
-                  </svg>
-                </div>
-                <div className="cx [font-size:0.86rem]">
-                  <b>Email</b>
-                  <a href="mailto:info@northnest.in">info@northnest.in</a>
-                </div>
-              </div>
-              <div className="contact-row items-center gap-[0.8rem] [border-bottom:1px_solid_var(--line)] [border-bottom-color:currentcolor] [border-bottom-style:none] [border-bottom-width:medium]">
-                <div className="ic rounded-[10px] flex-none h-[38px] place-items-center w-[38px] [background:rgba(63,95,58,0.09)]">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 00-3-3.87" />
-                  </svg>
-                </div>
-                <div className="cx [font-size:0.86rem]">
-                  <b>Travel agents &amp; B2B</b>
-                  <a href="mailto:trade@northnest.in">trade@northnest.in</a>
-                </div>
-              </div>
-            </div>
-            <div className="card assure [background:var(--green-800)] [border-color:currentcolor] [border-image:none] [border-radius:var(--radius)] [border-style:none] [border-width:medium] [box-shadow:var(--shadow-soft)] [color:var(--cream-light)] [@media(max-width:960px)]:flex-1">
-              <h3>Why it's low-risk</h3>
-              <ul>
-                <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg> The first preview is free, with no obligation.</li>
-                <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg> Reserve with a deposit, never a full prepayment.</li>
-                <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg> Permits handled and confirmed in writing.</li>
-                <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg> A named person to reach at every stage.</li>
-              </ul>
+              <p>Choose the conversation that suits you best.</p>
+              <a href="https://wa.me/919954065459?text=Hi%20Northnest%2C%20I'd%20like%20to%20plan%20a%20trip%20to%20Northeast%20India." target="_blank" rel="noreferrer">Message us on WhatsApp</a>
+              <a href="mailto:info@northnest.in">info@northnest.in</a>
+              <a href="mailto:trade@northnest.in">Travel agents & B2B</a>
             </div>
           </aside>
         </div>
@@ -303,7 +494,6 @@ function ImportedSectionTellUsAboutYour() {
     </section>
   );
 }
-
 function ImportedSectionQuickAnswers() {
   return (
     <section className="safety [background:var(--paper)]" id="faq">
