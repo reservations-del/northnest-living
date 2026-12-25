@@ -254,3 +254,115 @@
     flex-direction: column;
   }
 }
+
+.filter-result-note {
+  margin: 0.7rem 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.page-plan .pw-selected-trips {
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--gold) 9%, transparent);
+}
+
+.page-plan .pw-selected-trips h3 {
+  margin-bottom: 0.6rem;
+  color: var(--gold-text);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-plan .pw-selected-trips ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.page-plan .pw-selected-trips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.35rem 0.45rem 0.35rem 0.8rem;
+  color: var(--green-deep);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.page-plan .pw-selected-trips button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green-deep);
+  cursor: pointer;
+}
+
+.page-plan .pw-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-block: 0.8rem 1rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.page-plan .pw-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--green);
+}
+
+.page-plan .pw-q label.block {
+  display: block;
+  margin: 0.8rem 0 0.35rem;
+  color: var(--green-deep);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.page-plan .pw-q > input,
+.page-plan .pw-q > textarea,
+.page-plan .pw-custom input {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--cream-light);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.75rem 0.85rem;
+}
+
+.page-plan .pw-q > textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.page-plan .pw-submission-success {
+  margin-top: 0.75rem;
+  border-left: 3px solid var(--green);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+  padding: 0.9rem 1rem;
+  color: var(--green-deep);
+}
+
+.pw-submission-success {
+  margin-top: 0.7rem;
+  color: var(--green-deep);
+  font-size: 0.86rem;
+}

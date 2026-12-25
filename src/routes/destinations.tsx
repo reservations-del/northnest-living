@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSiteMenu } from "../lib/use-site-menu";
-import { useTravelEnquiry } from "../lib/use-travel-enquiry";
 import capturedCSS from "../styles/pages/destinations.css?raw";
 
 export const Route = createFileRoute("/destinations")({
