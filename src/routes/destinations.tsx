@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSiteMenu } from "../lib/use-site-menu";
+import { useTravelEnquiry } from "../lib/use-travel-enquiry";
 import capturedCSS from "../styles/pages/destinations.css?raw";
 
 export const Route = createFileRoute("/destinations")({
@@ -22,6 +23,10 @@ export const Route = createFileRoute("/destinations")({
 
 function Index() {
   const mobileMenu = useSiteMenu();
+  const { state: rawState } = Route.useSearch();
+  const state = ["arunachal", "assam", "meghalaya", "nagaland"].includes(rawState ?? "") ? rawState : undefined;
+  const [selectedTrips, setSelectedTrips] = useState<string[]>([]);
+  const toggleTrip = (title: string) => setSelectedTrips((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title]);
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -87,15 +92,15 @@ function Index() {
             <div className="wrap">
               <div className={"\x66ilter-row items-center [gap:0.5rem]"} role="group" aria-label="Filter by state">
                 <span className="lbl min-w-[52px] uppercase [color:var(--ink-soft)] [font-size:0.7rem] [font-weight:600] [letter-spacing:0.12em]">State</span>
-                <button className="chip active [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" type="button">All</button>
-                <button className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" type="button">Arunachal Pradesh</button>
-                <button className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" type="button">Assam</button>
-                <button className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" type="button">Meghalaya</button>
-                <button className="chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" type="button">Nagaland</button>
+                <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (!state ? " active" : "")} to="/destinations" search={{}}>All</Link>
+                <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "arunachal" ? " active" : "")} to="/destinations" search={{ state: "arunachal" }}>Arunachal Pradesh</Link>
+                <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "assam" ? " active" : "")} to="/destinations" search={{ state: "assam" }}>Assam</Link>
+                <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "meghalaya" ? " active" : "")} to="/destinations" search={{ state: "meghalaya" }}>Meghalaya</Link>
+                <Link className={"chip [box-shadow:var(--shadow-soft)] [cursor:pointer] [font-family:inherit] [font-size:0.85rem] [font-weight:600] [transition:0.2s]" + (state === "nagaland" ? " active" : "")} to="/destinations" search={{ state: "nagaland" }}>Nagaland</Link>
               </div>
             </div>
           </div>
-          <ImportedSection />
+          <ImportedSection state={state} selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
           <section className="escapes-cross scenic-outro text-center [color:var(--ink)]">
             <div className="wrap">
               <p>Prefer a fuller trip? Browse <a href="/journeys">our journeys</a> to see routes that already fold these activities into a few well-held days.</p>

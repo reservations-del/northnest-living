@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSiteMenu } from "../lib/use-site-menu";
+import { useTravelEnquiry } from "../lib/use-travel-enquiry";
 import capturedCSS from "../styles/pages/journeys.css?raw";
 
 export const Route = createFileRoute("/journeys")({
@@ -23,6 +24,10 @@ export const Route = createFileRoute("/journeys")({
 
 function Index() {
   const mobileMenu = useSiteMenu();
+  const { state: rawState } = Route.useSearch();
+  const state = ["assam", "meghalaya", "arunachal"].includes(rawState ?? "") ? rawState : undefined;
+  const [selectedTrips, setSelectedTrips] = useState<string[]>([]);
+  const toggleTrip = (title: string) => setSelectedTrips((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title]);
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -139,7 +144,7 @@ function Index() {
               </div>
             </div>
           </div>
-          <ImportedSectionArunachalItinerary />
+          <ImportedSectionArunachalItinerary state={state} selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
           <div className="page-destinations">
             <div className="jump [background:var(--green-800)] [border-bottom:1px_solid_rgba(230,221,201,0.12)] [color:var(--cream-light)]">
               <div className="wrap items-center gap-[0.6rem]">

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useTravelEnquiry } from "../lib/use-travel-enquiry";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/index.css?raw";
 
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const mobileMenu = useSiteMenu();
+  const [selectedTrips, setSelectedTrips] = useState<string[]>([]);
+  const toggleTrip = (title: string) => setSelectedTrips((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title]);
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -83,7 +86,7 @@ function Index() {
             </div>
           </div>
           <ImportedSectionSevenStatesKnownDeeply />
-          <ImportedSectionSignatureJourneys />
+          <ImportedSectionSignatureJourneys selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
           <ImportedSectionWaysToTravelWith />
           <ImportedSectionOurDestinations />
           <ImportedSectionWhyTravelWithNorthnest />
@@ -687,12 +690,7 @@ function ImportedSectionYourJourneyIntoThe() {
             <span className="eyebrow items-center uppercase [color:var(--gold-text)] [font-weight:600] [gap:0.5rem] [letter-spacing:0.18em]">Free guide</span>
             <h3>The Northeast India trip-planning guide</h3>
             <p>Best time to visit, per-state permits, how to get there, and what a well-held journey actually looks like. Straight to your inbox.</p>
-            <form noValidate>
-              <input type="text" placeholder="First name" aria-label="First name" required defaultValue="" />
-              <input type="email" placeholder="Email address" aria-label="Email address" required defaultValue="" />
-              <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" style={{ justifyContent: "center" }} type="submit">Send me the guide</button>
-              <span className="note [color:var(--ink-soft)]">No spam. Unsubscribe any time.</span>
-            </form>
+            <ImportedGuideRequest showName />
           </div>
         </div>
       </div>
