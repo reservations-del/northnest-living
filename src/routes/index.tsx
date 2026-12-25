@@ -738,7 +738,7 @@ function ImportedSectionYourJourneyIntoThe() {
           <div className="magnet [backdrop-filter:blur(6px)] [background:rgba(230,221,201,0.86)] [border:1px_solid_var(--line)] [border-radius:var(--radius-lg)] [box-shadow:var(--shadow-soft)]">
             <span className="eyebrow items-center uppercase [color:var(--gold-text)] [font-weight:600] [gap:0.5rem] [letter-spacing:0.18em]">Free guide</span>
             <h3>The Northeast India trip-planning guide</h3>
-            <p>Best time to visit, per-state permits, how to get there, and what a well-held journey actually looks like. Straight to your inbox.</p>
+            <p>Request the trip-planning guide, covering seasons, permits and gateways. Northnest can follow up when it is available.</p>
             <ImportedGuideRequest showName />
           </div>
         </div>
