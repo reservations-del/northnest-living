@@ -103,7 +103,7 @@ function Index() {
                 <div>
                   <span className="eyebrow items-center uppercase [color:var(--gold-text)] [font-size:0.74rem] [font-weight:600] [gap:0.5rem] [letter-spacing:0.18em]">Not ready to enquire?</span>
                   <h2>Take the <span className="serif-i [color:var(--gold-text)]">planning guide</span> instead.</h2>
-                  <p>Best time to visit, per-state permits, how to get there, and what a well-held journey actually looks like, free to your inbox, no strings.</p>
+                  <p>Save a request for the trip-planning guide. Northnest can follow up when it is available.</p>
                 </div>
                 <div>
                   <ImportedGuideRequest showName={false} />
