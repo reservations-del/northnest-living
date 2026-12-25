@@ -380,8 +380,18 @@ section { padding: clamp(34px, 4.6vw, 62px) 0px; }
 @media (max-width:949px) {
   .nav-scrim {
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transition: opacity 0.28s,visibility 0.28s;
     display: block;
+  }
+}
+
+@media (max-width:949px) {
+  .nav-scrim.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 }
 
