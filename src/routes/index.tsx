@@ -25,6 +25,16 @@ function toggleFaq(event: ReactMouseEvent<HTMLButtonElement>) {
   item.querySelector(".faq-a")?.setAttribute("aria-hidden", String(!isOpen));
 }
 
+function setSelectedMapState(svg: SVGSVGElement, path: SVGPathElement) {
+  const label = path.getAttribute("aria-label")?.split("—")[0].trim().toLowerCase().replaceAll(" ", "-");
+  if (!label) return;
+  svg.dataset.activeState = label;
+  svg.querySelectorAll("path[aria-label]").forEach((statePath) => {
+    statePath.setAttribute("aria-pressed", String(statePath === path));
+    statePath.classList.toggle("on", statePath === path);
+  });
+}
+
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Northnest | Slow, Comfortable, Community-Led Journeys in Northeast India" },
@@ -254,23 +264,22 @@ function ImportedSectionTheNortheastOfIndia() {
 
 function ImportedSectionSevenStatesKnownDeeply() {
   const [activeMapState, setActiveMapState] = useState("assam");
-  const stateForCard = ["assam", "meghalaya", "nagaland", "arunachal", "manipur", "mizoram", "tripura"];
   const handleMapSelection = (event: ReactMouseEvent<SVGSVGElement>) => {
     const path = (event.target as Element).closest<SVGPathElement>("path[aria-label]");
     const label = path?.getAttribute("aria-label")?.split("—")[0].trim().toLowerCase().replaceAll(" ", "-");
     if (!path || !label) return;
     setActiveMapState(label);
-    event.currentTarget.querySelectorAll("path[aria-label]").forEach((statePath) => {
-      statePath.setAttribute("aria-pressed", String(statePath === path));
-      statePath.classList.toggle("on", statePath === path);
-    });
+    setSelectedMapState(event.currentTarget, path);
   };
   const handleMapKeyDown = (event: ReactKeyboardEvent<SVGSVGElement>) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     const path = (event.target as Element).closest("path[aria-label]");
     if (!path) return;
     event.preventDefault();
-    handleMapSelection({ ...event, target: path } as ReactMouseEvent<SVGSVGElement>);
+    const svg = (event.currentTarget as SVGSVGElement);
+    const label = path.getAttribute("aria-label")?.split("—")[0].trim().toLowerCase().replaceAll(" ", "-");
+    if (label) setActiveMapState(label);
+    setSelectedMapState(svg, path as SVGPathElement);
   };
   return (
     <section id="destinations">
