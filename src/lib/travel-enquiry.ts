@@ -5,7 +5,7 @@ const phoneSchema = z
   .string()
   .trim()
   .max(40, "Phone numbers must be 40 characters or fewer.")
-  .regex(/^[0-9+()\s.-]*$/, "Use numbers and standard phone punctuation only.")
+  .regex(/^[0-9+(). -]*$/, "Use numbers and standard phone punctuation only.")
   .optional()
   .default("");
 const selectedJourneysSchema = z.array(z.string().trim().min(1).max(120)).max(42).default([]);
@@ -86,7 +86,7 @@ export const travelEnquirySchema = z.discriminatedUnion("requestType", [
     name: z.string().trim().min(1, "Enter your name.").max(100),
     email: emailSchema,
     phone: phoneSchema,
-    answers: tripAnswersSchema.default({}),
+    answers: tripAnswersSchema.default(() => ({ states: [], interests: [], country: "", message: "" })),
     selectedJourneys: selectedJourneysSchema,
     contactConsent: z.literal(true, "Please confirm you would like Northnest to contact you."),
     website: websiteSchema,
