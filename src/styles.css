@@ -213,3 +213,44 @@
   --shadow-soft: 0 14px 40px -24px #2c4a2e33;
 }
 /* site-import tokens: end */
+
+.trip-selection-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 1.4rem auto;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--green-deep);
+  color: var(--cream-light);
+}
+
+.trip-selection-summary p {
+  margin: 0.25rem 0 0;
+  color: var(--cream-light);
+  font-size: 0.82rem;
+}
+
+.trip-selection-summary a,
+.trip-selection-summary button {
+  flex: 0 0 auto;
+}
+
+.trip-selection-summary button {
+  border: 0;
+  background: transparent;
+  color: var(--cream-light);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .trip-selection-summary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
