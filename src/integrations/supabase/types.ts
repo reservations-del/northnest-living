@@ -14,7 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      travel_enquiries: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          email: string
+          id: string
+          is_spam: boolean
+          name: string | null
+          phone: string | null
+          request_type: string
+          selected_journeys: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          email: string
+          id?: string
+          is_spam?: boolean
+          name?: string | null
+          phone?: string | null
+          request_type: string
+          selected_journeys?: string[]
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          email?: string
+          id?: string
+          is_spam?: boolean
+          name?: string | null
+          phone?: string | null
+          request_type?: string
+          selected_journeys?: string[]
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
