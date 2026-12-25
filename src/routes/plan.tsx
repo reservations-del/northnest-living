@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -8,6 +8,14 @@ import { travelEnquirySchema } from "../lib/travel-enquiry";
 import type { TripAnswers } from "../lib/travel-enquiry";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/plan.css?raw";
+
+function toggleFaq(event: ReactMouseEvent<HTMLButtonElement>) {
+  const item = event.currentTarget.closest(".faq-item");
+  if (!item) return;
+  const isOpen = item.classList.toggle("open");
+  event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+  item.querySelector(".faq-a")?.setAttribute("aria-hidden", String(!isOpen));
+}
 
 export const Route = createFileRoute("/plan")({
   head: () => ({ meta: [

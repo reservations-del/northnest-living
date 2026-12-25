@@ -51,4 +51,22 @@ describe("travel enquiry validation", () => {
     expect(result.data.name).toBe("");
     expect(result.data.selectedJourneys).toEqual([]);
   });
+
+  it("rejects incomplete or reversed date ranges", () => {
+    const base = {
+      requestType: "trip_planning" as const,
+      name: "A Traveler",
+      email: "traveler@example.com",
+      contactConsent: true as const,
+    };
+
+    expect(travelEnquirySchema.safeParse({
+      ...base,
+      answers: { dates: { startDate: "2027-01-15" } },
+    }).success).toBe(false);
+    expect(travelEnquirySchema.safeParse({
+      ...base,
+      answers: { dates: { startDate: "2027-01-20", endDate: "2027-01-15" } },
+    }).success).toBe(false);
+  });
 });
