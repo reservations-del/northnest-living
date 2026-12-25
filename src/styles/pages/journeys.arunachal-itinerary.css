@@ -318,6 +318,18 @@ section { padding: clamp(34px, 4.6vw, 62px) 0px; }
 }
 
 @media (max-width:949px) {
+  .nav-scrim.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-drawer.show {
+    visibility: visible;
+    transform: translate(0);
+  }
+}
+
+@media (max-width:949px) {
   .nav-drawer {
     padding-bottom: env(safe-area-inset-bottom);
     transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),visibility 0.3s;
