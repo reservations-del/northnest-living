@@ -156,3 +156,60 @@
     color: var(--color-foreground);
   }
 }
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(0.89935 0.0285 86.65);
+  --site-import-background: oklch(0.89935 0.0285 86.65);
+  --foreground: oklch(0.29539 0.01472 124.05);
+  --site-import-foreground: oklch(0.29539 0.01472 124.05);
+  --primary: oklch(0.37698 0.05932 145.82);
+  --site-import-primary: oklch(0.37698 0.05932 145.82);
+  --primary-foreground: oklch(0.985 0 0);
+  --site-import-primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.89935 0.0285 86.65 / 0.85);
+  --site-import-accent: oklch(0.89935 0.0285 86.65 / 0.85);
+  --border: oklch(0.45009 0.06965 141.14 / 0.14);
+  --site-import-border: oklch(0.45009 0.06965 141.14 / 0.14);
+  --muted-foreground: oklch(0.45009 0.06965 141.14);
+  --site-import-muted-foreground: oklch(0.45009 0.06965 141.14);
+  --card: oklch(0.94699 0.01559 86.43);
+  --site-import-card: oklch(0.94699 0.01559 86.43);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: Manrope, "Manrope Fallback", system-ui, -apple-system, sans-serif;
+  --font-heading: Manrope, "Manrope Fallback", system-ui, sans-serif;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
+  --color-site-import-border: var(--site-import-border);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+  --color-site-import-card: var(--site-import-card);
+  --color-cream: var(--cream);
+  --color-cream-light: var(--cream-light);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-text: var(--gold-text);
+  --color-green: var(--green);
+  --color-green-800: var(--green-800);
+  --color-green-deep: var(--green-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+}
+@theme reference {
+  --radius-lg: 14px;
+  --shadow-soft: 0 14px 40px -24px #2c4a2e33;
+}
+/* site-import tokens: end */
