@@ -257,7 +257,7 @@ function ImportedSectionWhatWellHeldActually() {
                 </svg>
               </span>
             </button>
-            <div className="inc-desc accordion-desc" aria-hidden="true">
+            <div className="inc-desc accordion-desc" aria-hidden="false">
               <p>Inner Line and Protected Area Permits arranged and confirmed in writing before you travel.</p>
             </div>
           </div>

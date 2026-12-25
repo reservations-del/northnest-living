@@ -614,7 +614,7 @@ function ImportedSectionWhyTravelWithNorthnest() {
                 </svg>
               </span>
             </button>
-            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="true">
+            <div className="why-desc accordion-desc [@media(max-width:640px)]:[font-size:0.8rem]" aria-hidden="false">
               <p>Up to 95% back if you cancel 45+ days out, a full refund on group departures when someone takes your place, and approved refunds paid within 7–10 business days.</p>
             </div>
           </div>
