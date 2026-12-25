@@ -153,6 +153,53 @@ function ImportedAsideMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   );
 }
 
+function ImportedGuideRequest({ showName }: { showName: boolean }) {
+  const request = useTravelEnquiry();
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setMessage("");
+    const formData = new FormData(event.currentTarget);
+    const payload = {
+      requestType: "planning_guide" as const,
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: "",
+      answers: {},
+      selectedJourneys: [],
+      website: String(formData.get("website") ?? ""),
+    };
+    const validated = travelEnquirySchema.safeParse(payload);
+    if (!validated.success) {
+      setError(validated.error.issues[0]?.message ?? "Enter a valid email address.");
+      return;
+    }
+    const result = await request.mutateAsync({ data: validated.data });
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+    setMessage("Your guide request has been saved. Northnest can follow up when the guide is available.");
+  }
+
+  return (
+    <>
+      <form className={showName ? "" : "mini-form flex-wrap gap-[0.6rem]"} noValidate onSubmit={handleSubmit}>
+        {showName && <input type="text" name="name" placeholder="First name" aria-label="First name" autoComplete="given-name" maxLength={100} />}
+        <input type="email" name="email" placeholder="Email address" aria-label="Email address" autoComplete="email" required maxLength={254} />
+        <div className="absolute left-[-10000px] h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="plan-guide-website">Leave this empty</label><input id="plan-guide-website" type="text" name="website" tabIndex={-1} autoComplete="off" /></div>
+        <button className="btn btn-primary items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" type="submit" disabled={request.isPending}>{request.isPending ? "Saving…" : "Send me the guide"}</button>
+        {showName && <span className="note [color:var(--ink-soft)]">Your request is saved privately.</span>}
+      </form>
+      {error && <p className="pw-error" role="alert">{error}</p>}
+      {message && <p className="pw-submission-success" role="status">{message}</p>}
+    </>
+  );
+}
+
 function ImportedSectionTellUsAboutYour({ selectedJourneys }: { selectedJourneys: string[] }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<TripAnswers>({ states: [], interests: [], country: "", message: "" });
