@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useTravelEnquiry } from "../lib/use-travel-enquiry";
+import { travelEnquirySchema } from "../lib/travel-enquiry";
 import type { TripAnswers } from "../lib/travel-enquiry";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/plan.css?raw";
@@ -105,11 +106,7 @@ function Index() {
                   <p>Best time to visit, per-state permits, how to get there, and what a well-held journey actually looks like, free to your inbox, no strings.</p>
                 </div>
                 <div>
-                  <form className="mini-form flex-wrap gap-[0.6rem]" noValidate>
-                    <input type="email" placeholder="Email address" aria-label="Email address" required defaultValue="" />
-                    <button className="btn btn-primary items-center rounded-[999px] justify-center [border-color:currentcolor] [border-image:none] [border-style:none] [border-width:medium] [color:var(--cream-light)] [cursor:pointer] [font-family:inherit] [font-weight:600] [outline:none] [transition:0.22s] [@media(max-width:340px)]:text-center" type="submit">Send me the guide</button>
-                  </form>
-                  <p className="magnet-note">No spam. Unsubscribe any time.</p>
+                  <ImportedGuideRequest showName={false} />
                 </div>
               </div>
             </div>
