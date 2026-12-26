@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import "../components/UiV2.css";
+import "../components/MobileFix.css";
 import { UiV2Enhance } from "../components/UiV2Enhance";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 

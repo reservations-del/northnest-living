@@ -248,7 +248,6 @@ export function DestinationsGrid({
 
   return (
     <div className="nn-dgrid-wrap">
-      <DottedRoute />
       {!featuredIds && (
         <label className="nn-dsearch">
           <span aria-hidden="true">⌕</span>
