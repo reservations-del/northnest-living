@@ -6,6 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/journeys.css?raw";
+import { RowArrows } from "../components/DestinationCards";
 
 export const Route = createFileRoute("/journeys")({
   head: () => ({ meta: [
@@ -241,6 +242,7 @@ function ImportedSectionArunachalItinerary({ state, selectedTrips, onToggleTrip 
         {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "journey" : "journeys"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(onToggleTrip)}>Clear</button></div>}
         {state && <p className="filter-result-note" aria-live="polite">Showing {state === "assam" ? "journeys that include Assam" : state === "meghalaya" ? "journeys that include Meghalaya" : "journeys that include Arunachal Pradesh"}.</p>}
         <p className="count [font-size:0.86rem] [font-weight:600]"><strong>{state === "assam" ? 4 : state === "meghalaya" ? 1 : state === "arunachal" ? 3 : 4}</strong> journeys</p>
+        <RowArrows target=".trip-grid" />
         <div className="trip-grid gap-[1.4rem]">
           {(!state || state === "arunachal" || state === "assam") && (
 <article className="trip-card flex-col [background:var(--mist)] [overflow:hidden] [transition:0.3s]">

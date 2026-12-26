@@ -10,7 +10,7 @@ import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/index.css?raw";
 import { HeroOption1 } from "../components/HeroOption1";
 import { MapSlider } from "../components/MapSlider";
-import { DestinationsGrid, JourneyRouteSteps } from "../components/DestinationCards";
+import { DestinationsGrid, JourneyRouteSteps, RowArrows } from "../components/DestinationCards";
 
 function toggleAccordionItem(event: ReactMouseEvent<HTMLButtonElement>) {
   const item = event.currentTarget.closest(".accordion-item");
@@ -351,6 +351,7 @@ function ImportedSectionSignatureJourneys({ selectedTrips, onToggleTrip }: { sel
           <p>Every card shows what most operators hide, duration, season, difficulty and who it suits, so you can decide before you ever write to us.</p>
         </div>
         {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "journey" : "journeys"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(onToggleTrip)}>Clear</button></div>}
+        <RowArrows target=".trip-grid" />
         <div className="trip-grid">
           <article className={"trip-card flex-col [background:var(--paper)] [overflow:hidden] [transition:0.3s] [&:hover]:[box-shadow:var(--shadow)]"}>
             <div className="trip-media items-end aspect-[16/10]">

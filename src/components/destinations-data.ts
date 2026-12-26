@@ -66,7 +66,7 @@ export const DESTINATIONS: Destination[] = [
     "title": "Bum La Pass",
     "location": "Tawang, Arunachal Pradesh",
     "image": "/site-assets/817fe3370915ebcb.jpg",
-    "description": "",
+    "description": "A curated cultural immersion in Arunachal Pradesh.",
     "tags": [
       "Cultural Immersion",
       "Heritage & History",
@@ -256,7 +256,7 @@ export const DESTINATIONS: Destination[] = [
     "title": "Gonkarla Lake",
     "location": "West Kameng, Arunachal Pradesh",
     "image": "/site-assets/38b4d868e9b8acb6.webp",
-    "description": "",
+    "description": "A curated road trip in Arunachal Pradesh.",
     "tags": [
       "Road Trip",
       "Lake & Island",
@@ -428,7 +428,7 @@ export const DESTINATIONS: Destination[] = [
       "Continental available",
       "Home-cooked local meals"
     ],
-    "nearby": ""
+    "nearby": "Zemithang village"
   },
   {
     "id": "7e8330ac-9683-4159-a036-a58f2ade8a91",
@@ -745,7 +745,9 @@ export const DESTINATIONS: Destination[] = [
     "ageGroup": [
       "All ages"
     ],
-    "idealFor": [],
+    "idealFor": [
+      "All travellers"
+    ],
     "transport": [
       "Shared sumo / jeep",
       "Private cab (sedan)",
@@ -773,14 +775,30 @@ export const DESTINATIONS: Destination[] = [
       "Cultural"
     ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
-    "nearby": ""
+    "difficulty": "Easy",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
+    "stay": [
+      "Homestays"
+    ],
+    "food": [
+      "Home-cooked local meals",
+      "Assamese thali",
+      "Vegetarian available"
+    ],
+    "nearby": "Riverside village expereince."
   },
   {
     "id": "c51710f4-2534-4626-bbef-637fc8fa3c7e",
@@ -980,7 +998,9 @@ export const DESTINATIONS: Destination[] = [
     "ageGroup": [
       "All ages"
     ],
-    "idealFor": [],
+    "idealFor": [
+      "All travellers"
+    ],
     "transport": [
       "Private cab (sedan)",
       "Private cab (SUV)",
@@ -1142,14 +1162,31 @@ export const DESTINATIONS: Destination[] = [
       "Safari"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Easy to Moderate",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)",
+      "Mature (51-65)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Shared sumo / jeep",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
     "stay": [],
-    "food": [],
-    "nearby": ""
+    "food": [
+      "Home-cooked local meals",
+      "Vegetarian available",
+      "Assamese thali",
+      "Tribal cuisine"
+    ],
+    "nearby": "Additional experience of Golden langur sighting"
   },
   {
     "id": "71c47d16-02bc-45a7-bf40-cbf7d8ccb33f",
@@ -1161,14 +1198,32 @@ export const DESTINATIONS: Destination[] = [
       "Archaeological and History"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
-    "nearby": ""
+    "difficulty": "Easy",
+    "idealSeason": [
+      "All year"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)",
+      "Mature (51-65)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Tempo traveller",
+      "Self-drive",
+      "On foot"
+    ],
+    "stay": [
+      "Hotels"
+    ],
+    "food": [
+      "Assamese thali",
+      "Continental available"
+    ],
+    "nearby": "Charaideo Moidams"
   },
   {
     "id": "8eca34cc-40b9-4f2e-9fdd-2d919dd38aa9",
@@ -1180,14 +1235,25 @@ export const DESTINATIONS: Destination[] = [
       "Cultural"
     ],
     "duration": "Under 2 hours",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Easy",
+    "idealSeason": [
+      "Ask us"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller",
+      "Self-drive"
+    ],
     "stay": [],
     "food": [],
-    "nearby": ""
+    "nearby": "Lunch can be arranged in a nearby resort."
   },
   {
     "id": "68ea59c4-a039-452b-9c1a-04660a509fcf",
@@ -1199,14 +1265,30 @@ export const DESTINATIONS: Destination[] = [
       "Cultural"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Easy to Moderate",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Ferry / boat",
+      "On foot",
+      "Tempo traveller",
+      "Private cab (SUV)",
+      "Private cab (sedan)"
+    ],
     "stay": [],
-    "food": [],
-    "nearby": ""
+    "food": [
+      "Home-cooked local meals",
+      "Assamese thali",
+      "Vegetarian available"
+    ],
+    "nearby": "Satra visit, Samuguri Satra, Jorhat"
   },
   {
     "id": "87cac0d8-48da-4283-be0b-c38370f5dadb",
@@ -1218,14 +1300,28 @@ export const DESTINATIONS: Destination[] = [
       "Caving experience"
     ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Easy to Moderate",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "Teens (13-17)",
+      "Young adults (18-30)",
+      "Adults (31-50)",
+      "Mature (51-65)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller",
+      "On foot"
+    ],
     "stay": [],
     "food": [],
-    "nearby": ""
+    "nearby": "Sohra waterfall and picnic"
   },
   {
     "id": "645f6228-5a1c-4d5b-9b26-881aa693fe50",
@@ -1237,30 +1333,66 @@ export const DESTINATIONS: Destination[] = [
       "Boating"
     ],
     "duration": "Under 2 hours",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
-    "nearby": ""
+    "difficulty": "Easy",
+    "idealSeason": [
+      "November to February"
+    ],
+    "ageGroup": [
+      "Teens (13-17)",
+      "Young adults (18-30)",
+      "Adults (31-50)",
+      "Mature (51-65)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
+    "stay": [
+      "Riverside camp"
+    ],
+    "food": [
+      "Tribal cuisine",
+      "Vegetarian available",
+      "Continental available",
+      "Home-cooked local meals"
+    ],
+    "nearby": "Shnongpdeng river activities, Jowai waterfalls, Indo-Bangadesh border."
   },
   {
     "id": "511ebb19-4326-4e40-a07f-c62fbfa4be07",
     "title": "Khasi Local Music",
     "location": "East Khasi Hills, Meghalaya",
     "image": "/site-assets/c42d90cbf535c83a.webp",
-    "description": "",
-    "tags": [],
+    "description": "A curated experience in Meghalaya.",
+    "tags": [
+      "Cave rafting"
+    ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Easy",
+    "idealSeason": [
+      "October to April"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
     "stay": [],
-    "food": [],
+    "food": [
+      "Home-cooked local meals",
+      "Tribal cuisine",
+      "Vegetarian available"
+    ],
     "nearby": ""
   },
   {
@@ -1268,17 +1400,28 @@ export const DESTINATIONS: Destination[] = [
     "title": "Krem Chympe",
     "location": "East Jaintia Hills, Meghalaya",
     "image": "/site-assets/448b814dd85e66d1.webp",
-    "description": "",
+    "description": "A curated cave rafting in Meghalaya.",
     "tags": [
       "Cave rafting"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
+    "difficulty": "Moderate to Challenging",
+    "idealSeason": [
+      "November to March"
+    ],
+    "ageGroup": [
+      "Adults (31-50)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Shared sumo / jeep",
+      "Private cab (SUV)"
+    ],
+    "stay": [
+      "Homestays"
+    ],
     "food": [],
     "nearby": ""
   },
@@ -1287,17 +1430,31 @@ export const DESTINATIONS: Destination[] = [
     "title": "Mawlyngbna water escape",
     "location": "East Khasi Hills, Meghalaya",
     "image": "/site-assets/075b11a41712512d.jpg",
-    "description": "",
+    "description": "A curated water adventure in Meghalaya.",
     "tags": [
       "Water Adventure"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
+    "difficulty": "Easy to Moderate",
+    "idealSeason": [
+      "All year"
+    ],
+    "ageGroup": [
+      "Teens (13-17)",
+      "Young adults (18-30)",
+      "Adults (31-50)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
+    "stay": [
+      "Homestays"
+    ],
     "food": [],
     "nearby": ""
   },
@@ -1311,14 +1468,30 @@ export const DESTINATIONS: Destination[] = [
       "Forest walk"
     ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
-    "nearby": ""
+    "difficulty": "Easy",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "On foot",
+      "Self-drive",
+      "Private cab (sedan)"
+    ],
+    "stay": [
+      "Hotels"
+    ],
+    "food": [
+      "Home-cooked local meals",
+      "Tribal cuisine",
+      "Vegetarian available"
+    ],
+    "nearby": "Local homemade Khasi lunch picnic available. Lunch should be minimum of four people."
   },
   {
     "id": "8644566b-74da-4e83-aa56-d8d2c7adfe5b",
@@ -1330,13 +1503,30 @@ export const DESTINATIONS: Destination[] = [
       "Nature trek"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Moderate to Challenging",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Private cab (SUV)",
+      "Tempo traveller",
+      "On foot"
+    ],
     "stay": [],
-    "food": [],
+    "food": [
+      "Home-cooked local meals",
+      "Packed meals",
+      "Vegetarian available",
+      "Tribal cuisine"
+    ],
     "nearby": ""
   },
   {
@@ -1345,34 +1535,68 @@ export const DESTINATIONS: Destination[] = [
     "location": "East Khasi Hills, Meghalaya",
     "image": "/site-assets/6ec28af4ddced0ab.webp",
     "description": "Nohkalikai falls, Arwah caves",
-    "tags": [],
+    "tags": [
+      "Forest hike"
+    ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Easy to Moderate",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (SUV)",
+      "Private cab (sedan)",
+      "Tempo traveller",
+      "On foot"
+    ],
     "stay": [],
     "food": [],
-    "nearby": ""
+    "nearby": "Nohkalikai falls, Arwah caves"
   },
   {
     "id": "222d6e98-f964-4957-93c1-89650bb825c4",
     "title": "Rangthylliang Living root bridge",
     "location": "East Khasi Hills, Meghalaya",
     "image": "/site-assets/0f81bd500f26474d.webp",
-    "description": "",
+    "description": "A curated forest hike in Meghalaya.",
     "tags": [
       "Forest hike"
     ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
+    "difficulty": "Moderate",
+    "idealSeason": [
+      "September to April"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)",
+      "Mature (51-65)",
+      "Teens (13-17)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "On foot",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
+    "stay": [
+      "Hotels and Homestays"
+    ],
+    "food": [
+      "Home-cooked local meals",
+      "Vegetarian available",
+      "Tribal cuisine",
+      "Packed meals"
+    ],
     "nearby": ""
   },
   {
@@ -1380,18 +1604,34 @@ export const DESTINATIONS: Destination[] = [
     "title": "A day in Kohima",
     "location": "Kohima, Nagaland",
     "image": "/site-assets/fa2a8065de2a2c11.webp",
-    "description": "",
+    "description": "A curated cultural in Nagaland.",
     "tags": [
       "Cultural"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
+    "difficulty": "Easy",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "All ages"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Private cab (sedan)",
+      "Tempo traveller",
+      "Private cab (SUV)"
+    ],
+    "stay": [
+      "Hotels"
+    ],
+    "food": [
+      "Tribal cuisine",
+      "Vegetarian available",
+      "Continental available"
+    ],
     "nearby": ""
   },
   {
@@ -1399,18 +1639,36 @@ export const DESTINATIONS: Destination[] = [
     "title": "Dzukhou valley trek",
     "location": "Kohima, Nagaland",
     "image": "/site-assets/96b0e3ff45679f50.webp",
-    "description": "",
+    "description": "A curated nature trek in Nagaland.",
     "tags": [
       "Nature trek"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
+    "difficulty": "Moderate to Challenging",
+    "idealSeason": [
+      "All year"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Shared sumo / jeep",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
+    "stay": [
+      "Campsite"
+    ],
+    "food": [
+      "Packed meals",
+      "Tribal cuisine",
+      "Home-cooked local meals",
+      "Vegetarian available"
+    ],
     "nearby": ""
   },
   {
@@ -1418,18 +1676,33 @@ export const DESTINATIONS: Destination[] = [
     "title": "Kapamodzu Peak",
     "location": "Phek, Nagaland",
     "image": "/site-assets/46d82ebf2ece08ab.webp",
-    "description": "",
+    "description": "A curated hike in Nagaland.",
     "tags": [
       "Hike"
     ],
     "duration": "Full day (5-8 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
+    "difficulty": "Moderate to Challenging",
+    "idealSeason": [
+      "October to March"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "On foot",
+      "Private cab (SUV)",
+      "Tempo traveller"
+    ],
     "stay": [],
-    "food": [],
+    "food": [
+      "Home-cooked local meals",
+      "Packed meals",
+      "Tribal cuisine"
+    ],
     "nearby": ""
   },
   {
@@ -1442,13 +1715,31 @@ export const DESTINATIONS: Destination[] = [
       "Food exprerience"
     ],
     "duration": "Half day (2-4 hours)",
-    "difficulty": "",
-    "idealSeason": [],
-    "ageGroup": [],
-    "idealFor": [],
-    "transport": [],
-    "stay": [],
-    "food": [],
-    "nearby": ""
+    "difficulty": "Easy",
+    "idealSeason": [
+      "All year"
+    ],
+    "ageGroup": [
+      "Young adults (18-30)",
+      "Adults (31-50)",
+      "Mature (51-65)",
+      "Seniors (65+)"
+    ],
+    "idealFor": [
+      "All travellers"
+    ],
+    "transport": [
+      "Shared sumo / jeep",
+      "Private cab (sedan)",
+      "Tempo traveller",
+      "Private cab (SUV)"
+    ],
+    "stay": [
+      "Homestays"
+    ],
+    "food": [
+      "Tribal cuisine"
+    ],
+    "nearby": "Kohima War Cemetery visit"
   }
 ];

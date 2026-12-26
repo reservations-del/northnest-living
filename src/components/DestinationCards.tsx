@@ -5,6 +5,40 @@ import "./DestinationCards.css";
 const WHATSAPP_URL =
   "https://wa.me/919954065459?text=Hi%20Northnest%2C%20I'd%20like%20to%20plan%20a%20trip%20to%20Northeast%20India.";
 
+
+/** Prev/next arrows for a horizontal card row (mobile). */
+export function RowArrows({ target }: { target: string }) {
+  const [state, setState] = useState({ prev: true, next: false });
+  useEffect(() => {
+    const row = document.querySelector<HTMLElement>(target);
+    if (!row) return;
+    const sync = () =>
+      setState({
+        prev: row.scrollLeft <= 4,
+        next: row.scrollLeft >= row.scrollWidth - row.clientWidth - 4,
+      });
+    sync();
+    row.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      row.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, [target]);
+  const go = (dir: number) => {
+    const row = document.querySelector<HTMLElement>(target);
+    if (!row) return;
+    const card = row.firstElementChild as HTMLElement | null;
+    row.scrollBy({ left: dir * (card ? card.offsetWidth + 14 : row.clientWidth * 0.85), behavior: "smooth" });
+  };
+  return (
+    <div className="nn-row-controls">
+      <button type="button" className="nn-row-btn" aria-label="Previous cards" disabled={state.prev} onClick={() => go(-1)}>‹</button>
+      <button type="button" className="nn-row-btn" aria-label="Next cards" disabled={state.next} onClick={() => go(1)}>›</button>
+    </div>
+  );
+}
+
 export function DestinationCard({
   d,
   selected,
@@ -117,7 +151,7 @@ export function DestinationModal({
               permits and logistics handled by Northnest.
             </p>
           )}
-          {(d.difficulty || d.idealSeason.length > 0 || d.idealFor.length > 0) && (
+          {(d.difficulty || d.idealSeason.length > 0 || d.ageGroup.length > 0 || d.transport.length > 0 || d.stay.length > 0 || d.food.length > 0 || d.idealFor.length > 0 || d.nearby) && (
             <dl className="nn-modal-facts">
               {d.difficulty && (<div><dt>Difficulty</dt><dd>{d.difficulty}</dd></div>)}
               {d.idealSeason.length > 0 && (<div><dt>Best season</dt><dd>{d.idealSeason.join(", ")}</dd></div>)}
@@ -271,6 +305,7 @@ export function DestinationsGrid({
           <a className="btn btn-ghost" href="/destinations">See all destinations</a>
         </div>
       )}
+      <RowArrows target=".nn-dgrid" />
       <div className="nn-dgrid">
         {list.map((d) => (
           <DestinationCard
@@ -314,6 +349,7 @@ export function JourneyRouteSteps() {
         </div>
         <div className="nn-steps-wrap">
           <DottedRoute />
+          <RowArrows target=".nn-steps" />
           <ol className="nn-steps">
             {JOURNEY_STEPS.map((s) => (
               <li key={s.n} className="nn-step">
