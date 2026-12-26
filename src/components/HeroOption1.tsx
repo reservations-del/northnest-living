@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import "./HeroOption1.css";
 
 const WHATSAPP_URL =
@@ -38,8 +38,7 @@ const PLACES: Place[] = [
     name: "Loktak Lake",
     state: "Manipur",
     chipLabel: "Manipur",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/A_view_of_Loktak_Lake.jpg/960px-A_view_of_Loktak_Lake.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/A_home_on_Loktak_Lake_Moirang_Manipur_India.jpg?width=1920",
     alt: "Floating phumdis on Loktak Lake, Manipur",
   },
   {
@@ -63,6 +62,56 @@ const CHIPS = PLACES.slice(0, 5);
 
 export function HeroOption1() {
   const scrollerRef = useRef<HTMLDivElement>(null);
+
+  // Curve follows scroll: cards near centre sit higher/straighter, edge
+  // cards drop and tilt. Also adds mouse drag-to-scroll for desktop.
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const centre = scroller.scrollLeft + scroller.clientWidth / 2;
+      scroller.querySelectorAll<HTMLElement>(".nn-hero-card").forEach((card) => {
+        const cardCentre = card.offsetLeft + card.offsetWidth / 2;
+        const t = Math.max(-1, Math.min(1, (cardCentre - centre) / (scroller.clientWidth / 2)));
+        const drop = Math.abs(t) * (window.innerWidth <= 640 ? 16 : 34);
+        card.style.transform = `translateY(${drop.toFixed(1)}px) rotate(${(t * 4).toFixed(2)}deg)`;
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    let dragging = false, startX = 0, startLeft = 0, moved = false;
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      dragging = true; moved = false; startX = e.clientX; startLeft = scroller.scrollLeft;
+      scroller.classList.add("is-dragging");
+    };
+    const move = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      scroller.scrollLeft = startLeft - dx;
+    };
+    const up = () => { dragging = false; scroller.classList.remove("is-dragging"); };
+    const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    scroller.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    scroller.addEventListener("click", click, true);
+    return () => {
+      scroller.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      scroller.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      scroller.removeEventListener("click", click, true);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const scrollCards = (direction: 1 | -1) => {
     const scroller = scrollerRef.current;

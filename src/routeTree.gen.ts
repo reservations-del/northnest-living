@@ -10,10 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as JourneysArunachalAssamItineraryRouteImport } from './routes/journeys_.arunachal-assam-itinerary'
 import { Route as JourneysArunachalItineraryRouteImport } from './routes/journeys_.arunachal-itinerary'
 import { Route as JourneysAssamItineraryRouteImport } from './routes/journeys_.assam-itinerary'
@@ -22,6 +26,11 @@ import { Route as JourneysMeghalayaAssamItineraryRouteImport } from './routes/jo
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsRoute = DestinationsRouteImport.update({
@@ -42,6 +51,21 @@ const JourneysRoute = JourneysRouteImport.update({
 const PlanRoute = PlanRouteImport.update({
   id: '/plan',
   path: '/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneysArunachalAssamItineraryRoute =
@@ -70,10 +94,14 @@ const JourneysMeghalayaAssamItineraryRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/destinations': typeof DestinationsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/journeys': typeof JourneysRoute
   '/plan': typeof PlanRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/terms': typeof TermsRoute
   '/journeys/arunachal-assam-itinerary': typeof JourneysArunachalAssamItineraryRoute
   '/journeys/arunachal-itinerary': typeof JourneysArunachalItineraryRoute
   '/journeys/assam-itinerary': typeof JourneysAssamItineraryRoute
@@ -81,10 +109,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/destinations': typeof DestinationsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/journeys': typeof JourneysRoute
   '/plan': typeof PlanRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/terms': typeof TermsRoute
   '/journeys/arunachal-assam-itinerary': typeof JourneysArunachalAssamItineraryRoute
   '/journeys/arunachal-itinerary': typeof JourneysArunachalItineraryRoute
   '/journeys/assam-itinerary': typeof JourneysAssamItineraryRoute
@@ -93,10 +125,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/destinations': typeof DestinationsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/journeys': typeof JourneysRoute
   '/plan': typeof PlanRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/terms': typeof TermsRoute
   '/journeys_/arunachal-assam-itinerary': typeof JourneysArunachalAssamItineraryRoute
   '/journeys_/arunachal-itinerary': typeof JourneysArunachalItineraryRoute
   '/journeys_/assam-itinerary': typeof JourneysAssamItineraryRoute
@@ -106,10 +142,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/destinations'
     | '/how-it-works'
     | '/journeys'
     | '/plan'
+    | '/privacy'
+    | '/refund-policy'
+    | '/terms'
     | '/journeys/arunachal-assam-itinerary'
     | '/journeys/arunachal-itinerary'
     | '/journeys/assam-itinerary'
@@ -117,10 +157,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/destinations'
     | '/how-it-works'
     | '/journeys'
     | '/plan'
+    | '/privacy'
+    | '/refund-policy'
+    | '/terms'
     | '/journeys/arunachal-assam-itinerary'
     | '/journeys/arunachal-itinerary'
     | '/journeys/assam-itinerary'
@@ -128,10 +172,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/destinations'
     | '/how-it-works'
     | '/journeys'
     | '/plan'
+    | '/privacy'
+    | '/refund-policy'
+    | '/terms'
     | '/journeys_/arunachal-assam-itinerary'
     | '/journeys_/arunachal-itinerary'
     | '/journeys_/assam-itinerary'
@@ -140,10 +188,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   DestinationsRoute: typeof DestinationsRoute
   HowItWorksRoute: typeof HowItWorksRoute
   JourneysRoute: typeof JourneysRoute
   PlanRoute: typeof PlanRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
+  TermsRoute: typeof TermsRoute
   JourneysArunachalAssamItineraryRoute: typeof JourneysArunachalAssamItineraryRoute
   JourneysArunachalItineraryRoute: typeof JourneysArunachalItineraryRoute
   JourneysAssamItineraryRoute: typeof JourneysAssamItineraryRoute
@@ -157,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations': {
@@ -185,6 +244,27 @@ declare module '@tanstack/react-router' {
       path: '/plan'
       fullPath: '/plan'
       preLoaderRoute: typeof PlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journeys_/arunachal-assam-itinerary': {
@@ -220,10 +300,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   DestinationsRoute: DestinationsRoute,
   HowItWorksRoute: HowItWorksRoute,
   JourneysRoute: JourneysRoute,
   PlanRoute: PlanRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
+  TermsRoute: TermsRoute,
   JourneysArunachalAssamItineraryRoute: JourneysArunachalAssamItineraryRoute,
   JourneysArunachalItineraryRoute: JourneysArunachalItineraryRoute,
   JourneysAssamItineraryRoute: JourneysAssamItineraryRoute,

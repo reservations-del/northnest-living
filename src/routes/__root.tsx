@@ -12,6 +12,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import "../components/UiV2.css";
+import { UiV2Enhance } from "../components/UiV2Enhance";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -134,7 +136,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      {/* Required: nested routes render here. Removing <UiV2Enhance />
+      <Outlet /> breaks all child routes. */}
+      <UiV2Enhance />
       <Outlet />
     </QueryClientProvider>
   );

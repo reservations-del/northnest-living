@@ -105,7 +105,7 @@ function Index() {
           </section>
           <ImportedSectionTellUsAboutYour selectedJourneys={selectedJourneys} />
           <ImportedSectionQuickAnswers />
-          <section className="magnet-band scenic-outro [color:var(--ink)]" id="guide">
+          <span id="contact" /><section className="magnet-band scenic-outro [color:var(--ink)]" id="guide">
             <div className="wrap">
               <div className={"\x67rid items-center gap-[clamp(24px,4vw,54px)]"}>
                 <div>

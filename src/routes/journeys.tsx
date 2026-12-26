@@ -868,7 +868,7 @@ function ImportedSectionDestinationsADayDone() {
             </div>
             <div className="k uppercase [color:var(--gold-text)] [font-size:0.7rem] [font-weight:600] [letter-spacing:0.08em]">Arunachal Pradesh · Half day</div>
             <h3>
-              <a href="/journeys/855577ff-8eee-49ec-a63c-87339f433d37">A Day at Tawang</a>
+              <a href="/destinations">A Day at Tawang</a>
             </h3>
             <span className="where [font-size:0.78rem]">Tawang</span>
             <p>Tawang Monastery Buddha Park War memorial Army Light show</p>
@@ -887,7 +887,7 @@ function ImportedSectionDestinationsADayDone() {
             </div>
             <div className="k uppercase [color:var(--gold-text)] [font-size:0.7rem] [font-weight:600] [letter-spacing:0.08em]">Assam · Half day</div>
             <h3>
-              <a href="/journeys/ad5e1ae7-69e5-4059-bd1d-a80e164fc42f">Cultural Arts of Majuli</a>
+              <a href="/destinations">Cultural Arts of Majuli</a>
             </h3>
             <span className="where [font-size:0.78rem]">Majuli</span>
             <p>Cultural arts</p>
@@ -904,7 +904,7 @@ function ImportedSectionDestinationsADayDone() {
             </div>
             <div className="k uppercase [color:var(--gold-text)] [font-size:0.7rem] [font-weight:600] [letter-spacing:0.08em]">Meghalaya · Half day</div>
             <h3>
-              <a href="/journeys/87cac0d8-48da-4283-be0b-c38370f5dadb">Arwah Caves</a>
+              <a href="/destinations">Arwah Caves</a>
             </h3>
             <span className="where [font-size:0.78rem]">East Khasi Hills</span>
             <p>Sohra waterfall and picnic</p>

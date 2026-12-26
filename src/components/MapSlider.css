@@ -322,3 +322,14 @@
     animation: none;
   }
 }
+
+.nn-map-credits {
+  text-align: center; font-size: .72rem; color: #8a907e; margin: 1rem auto 0;
+  max-width: 720px; padding: 0 1.2rem; line-height: 1.5;
+}
+.nn-map-arrow { min-width: 48px; min-height: 48px; }
+.nn-map-dots button { min-width: 28px; min-height: 28px; }
+@media (max-width: 760px) {
+  .nn-map { padding-bottom: 3.2rem; }
+  .nn-map-caption h3, .nn-map-caption .nn-map-name { text-shadow: 0 2px 14px rgba(10,25,12,.55); }
+}

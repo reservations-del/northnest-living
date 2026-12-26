@@ -1,0 +1,140 @@
+/* NorthNest UI v2: curvy glass header, glassmorphism, reference-style cards,
+   editorial headings, mobile fixes. Loaded in __root after app CSS; page
+   captured CSS is inline <style>, so key rules use !important. */
+
+:root {
+  --nn-glass: rgba(253, 250, 242, 0.62);
+  --nn-glass-strong: rgba(253, 250, 242, 0.82);
+  --nn-glass-border: rgba(255, 255, 255, 0.75);
+  --nn-green: #24512f;
+  --nn-green-deep: #173a20;
+  --nn-lime: #cdea45;
+  --nn-ink: #22301f;
+}
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+img { max-width: 100%; }
+
+/* ---- Curvy floating glass header (all pages) ---- */
+header.sticky {
+  top: 10px !important;
+  margin: 10px clamp(10px, 2.5vw, 28px) 0;
+  border-radius: 999px;
+  background: var(--nn-glass) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--nn-glass-border) !important;
+  box-shadow: 0 18px 44px rgba(36, 51, 31, 0.16), inset 0 1px 0 rgba(255,255,255,.9);
+}
+header.sticky .wrap.nav { padding-inline: clamp(14px, 2vw, 26px); min-height: 62px; }
+header.sticky .nav-links a, header.sticky .nav-dd-trigger {
+  padding: .5rem .8rem; border-radius: 999px; transition: background .2s, color .2s;
+}
+header.sticky .nav-links a:hover, header.sticky .nav-dd-trigger:hover {
+  background: rgba(255,255,255,.65); color: var(--nn-green-deep);
+}
+.nav-menu {
+  background: var(--nn-glass-strong) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--nn-glass-border) !important; border-radius: 20px !important;
+  box-shadow: 0 24px 50px rgba(36,51,31,.2) !important;
+}
+.nav-drawer {
+  background: rgba(250,245,234,.88) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  border-radius: 28px 0 0 28px;
+}
+.nav-drawer-links a { min-height: 48px; display: flex; align-items: center; }
+
+/* ---- Buttons: richer, glass, press states ---- */
+.btn {
+  border-radius: 999px !important; min-height: 46px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .72rem 1.45rem !important; font-weight: 700 !important;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 10px 24px rgba(36,81,47,.18), inset 0 1px 0 rgba(255,255,255,.5);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(36,81,47,.24), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid rgba(199,154,59,.65); outline-offset: 2px; }
+.btn-ghost, .btn-ghost-light {
+  background: rgba(255,255,255,.5) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-color: rgba(36,81,47,.25);
+}
+.chip {
+  border-radius: 999px !important; min-height: 44px; padding: .6rem 1.1rem !important;
+  background: rgba(255,255,255,.55) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.8) !important;
+}
+.chip.active { background: var(--nn-green) !important; color: #fdfaf2 !important; }
+
+/* ---- Editorial section headings ---- */
+.section-head h2 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem) !important; line-height: 1.05 !important;
+  letter-spacing: -0.015em; text-wrap: balance;
+}
+.section-head { margin-inline: auto; }
+
+/* ---- Reference card style: thick white border, big radius, white panel ---- */
+.trip-card, .escape-card, .esc {
+  background: #fff !important; border: 6px solid #fff !important;
+  border-radius: 28px !important; overflow: hidden;
+  box-shadow: 0 24px 50px rgba(52,44,22,.16) !important;
+  transition: transform .3s ease, box-shadow .3s ease !important;
+}
+.trip-card:hover, .escape-card:hover, .esc:hover {
+  transform: translateY(-6px) rotate(-.4deg);
+  box-shadow: 0 34px 64px rgba(52,44,22,.22) !important;
+}
+.trip-card img, .escape-media, .esc-media { border-radius: 20px !important; }
+.escape-tags span, .tags span {
+  background: rgba(36,81,47,.08) !important; border: 1px solid rgba(36,81,47,.14);
+  border-radius: 999px !important; padding: .28rem .65rem !important;
+}
+
+/* ---- Glass panels across sections ---- */
+.way-card, .why-card, .faq-item, .accordion-item {
+  background: rgba(255,255,255,.5) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(255,255,255,.75) !important; border-radius: 24px !important;
+  box-shadow: 0 18px 40px rgba(52,44,22,.1);
+}
+.faq-item button, .accordion-item button { min-height: 52px; }
+
+/* ---- Reveal on scroll (added by UiV2Enhance) ---- */
+.nn-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.nn-reveal.nn-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nn-reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Mobile fixes ---- */
+@media (max-width: 767px) {
+  header.sticky { margin: 8px 10px 0; top: 8px !important; }
+  header.sticky .wrap.nav { min-height: 56px; padding-inline: 14px; }
+  .nav-phone span { display: none; }
+  .menu-toggle { min-width: 44px; min-height: 44px; }
+  body { padding-bottom: 76px; } /* sticky WhatsApp/Call bar clearance */
+  .wa-float { display: none !important; }
+  .contact-bar {
+    margin: 0 10px 10px; border-radius: 999px; overflow: hidden;
+    background: rgba(253,250,242,.72) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    border: 1px solid rgba(255,255,255,.8); box-shadow: 0 18px 40px rgba(36,51,31,.25);
+    padding: 6px; gap: 6px !important;
+  }
+  .contact-bar a { border-radius: 999px; min-height: 48px !important; }
+  .section-head h2 { font-size: clamp(1.8rem, 8.5vw, 2.4rem) !important; }
+  .btn { min-height: 48px; }
+  input, select, textarea { font-size: 16px !important; min-height: 48px; }
+  .trip-card, .escape-card, .esc { border-width: 5px !important; border-radius: 24px !important; }
+}
+
+header.sticky .nav-links { gap: .35rem !important; flex-wrap: nowrap; }
+header.sticky .nav-links a, header.sticky .nav-dd-trigger { white-space: nowrap; padding: .5rem .62rem; }
+header.sticky .nav-phone { white-space: nowrap; }
+.promise { padding-block: .9rem; }

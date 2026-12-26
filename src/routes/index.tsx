@@ -10,6 +10,7 @@ import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/index.css?raw";
 import { HeroOption1 } from "../components/HeroOption1";
 import { MapSlider } from "../components/MapSlider";
+import { DestinationsGrid, JourneyRouteSteps } from "../components/DestinationCards";
 
 function toggleAccordionItem(event: ReactMouseEvent<HTMLButtonElement>) {
   const item = event.currentTarget.closest(".accordion-item");
@@ -117,8 +118,9 @@ function Index() {
           </div>
           <MapSlider />
           <ImportedSectionSignatureJourneys selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
+          <JourneyRouteSteps />
           <ImportedSectionWaysToTravelWith />
-          <ImportedSectionOurDestinations />
+          <ImportedSectionOurDestinations selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
           <ImportedSectionWhyTravelWithNorthnest />
           <ImportedSectionYesItSSafe />
           <ImportedSectionYourJourneyIntoThe />
@@ -521,7 +523,7 @@ function ImportedSectionWaysToTravelWith() {
   );
 }
 
-function ImportedSectionOurDestinations() {
+function ImportedSectionOurDestinations({ selectedTrips, onToggleTrip }: { selectedTrips: string[]; onToggleTrip: (title: string) => void }) {
   return (
     <section className="how [background:var(--paper)]" id="how">
       <div className="wrap">
@@ -529,61 +531,7 @@ function ImportedSectionOurDestinations() {
           <h2>Our Destinations</h2>
           <span className="eyebrow items-center justify-center uppercase [color:var(--gold-text)] [font-weight:600] [gap:0.5rem] [letter-spacing:0.18em]">How a Northnest journey comes together</span>
         </div>
-        <div className="esc-grid">
-          <article className="esc flex-col relative [background:var(--mist)] [border-radius:var(--radius)] [transition:transform_0.25s,box-shadow_0.25s]">
-            <div className="esc-media aspect-[16/10] [background:var(--mist)] [border-radius:var(--radius)_var(--radius)_0_0] [overflow:hidden]">
-              <img src="/site-assets/e7a6baffd0f6fba6.webp" srcSet="/site-assets/c4ad4d9dcd28b137.jpg 400w, /site-assets/95ca8afe57cd4836.jpg 500w, /site-assets/8718f95d648db552.jpg 600w, /site-assets/83e09f7c259c0033.jpg 700w, /site-assets/e7a6baffd0f6fba6.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 380px" alt="A Day at Tawang" loading="lazy" />
-            </div>
-            <div className="k uppercase [color:var(--gold-text)] [font-weight:600] [letter-spacing:0.08em]">Arunachal Pradesh · Half day</div>
-            <h3>
-              <a href="/journeys/855577ff-8eee-49ec-a63c-87339f433d37">A Day at Tawang</a>
-            </h3>
-            <span className="where [color:var(--ink-soft)]">Tawang</span>
-            <p>Tawang Monastery Buddha Park War memorial Army Light show</p>
-            <div className="tags flex-wrap gap-[0.35rem]">
-              <span>Cultural Immersion</span>
-              <span>Heritage &amp; History</span>
-              <span>Food &amp; Culinary</span>
-            </div>
-            <div className="foot items-baseline gap-[0.6rem] justify-between">
-              <span className="go [color:var(--green)] [font-size:0.85rem] [font-weight:600]" aria-hidden="true">View details →</span>
-            </div>
-          </article>
-          <article className="esc flex-col relative [background:var(--mist)] [border-radius:var(--radius)] [transition:transform_0.25s,box-shadow_0.25s]">
-            <div className="esc-media aspect-[16/10] [background:var(--mist)] [border-radius:var(--radius)_var(--radius)_0_0] [overflow:hidden]">
-              <img src="/site-assets/29893fb7ce39ed9b.webp" srcSet="/site-assets/7a0b36cfe3c6870f.webp 400w, /site-assets/847af909c475fa73.webp 500w, /site-assets/db978bb5f7ab6d09.webp 600w, /site-assets/dffce134fe196f24.webp 700w, /site-assets/29893fb7ce39ed9b.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 380px" alt="Cultural Arts of Majuli" loading="lazy" />
-            </div>
-            <div className="k uppercase [color:var(--gold-text)] [font-weight:600] [letter-spacing:0.08em]">Assam · Half day</div>
-            <h3>
-              <a href="/journeys/ad5e1ae7-69e5-4059-bd1d-a80e164fc42f">Cultural Arts of Majuli</a>
-            </h3>
-            <span className="where [color:var(--ink-soft)]">Majuli</span>
-            <p>Cultural arts</p>
-            <div className="tags flex-wrap gap-[0.35rem]">
-              <span>Cultural</span>
-            </div>
-            <div className="foot items-baseline gap-[0.6rem] justify-between">
-              <span className="go [color:var(--green)] [font-size:0.85rem] [font-weight:600]" aria-hidden="true">View details →</span>
-            </div>
-          </article>
-          <article className="esc flex-col relative [background:var(--mist)] [border-radius:var(--radius)] [transition:transform_0.25s,box-shadow_0.25s]">
-            <div className="esc-media aspect-[16/10] [background:var(--mist)] [border-radius:var(--radius)_var(--radius)_0_0] [overflow:hidden]">
-              <img src="/site-assets/7255138024db0ffb.webp" srcSet="/site-assets/d4a5da2f984c970f.jpg 400w, /site-assets/4109472e45751760.webp 500w, /site-assets/60a632252edd024c.webp 600w, /site-assets/21a8b19462149d31.webp 700w, /site-assets/7255138024db0ffb.webp 800w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 380px" alt="Arwah Caves" loading="lazy" />
-            </div>
-            <div className="k uppercase [color:var(--gold-text)] [font-weight:600] [letter-spacing:0.08em]">Meghalaya · Half day</div>
-            <h3>
-              <a href="/journeys/87cac0d8-48da-4283-be0b-c38370f5dadb">Arwah Caves</a>
-            </h3>
-            <span className="where [color:var(--ink-soft)]">East Khasi Hills</span>
-            <p>Sohra waterfall and picnic</p>
-            <div className="tags flex-wrap gap-[0.35rem]">
-              <span>Caving experience</span>
-            </div>
-            <div className="foot items-baseline gap-[0.6rem] justify-between">
-              <span className="go [color:var(--green)] [font-size:0.85rem] [font-weight:600]" aria-hidden="true">View details →</span>
-            </div>
-          </article>
-        </div>
+        <DestinationsGrid featuredIds={["855577ff-8eee-49ec-a63c-87339f433d37","ad5e1ae7-69e5-4059-bd1d-a80e164fc42f","87cac0d8-48da-4283-be0b-c38370f5dadb"]} selectedTrips={selectedTrips} onToggleTrip={onToggleTrip} />
         <div style={{ textAlign: "center", marginTop: "2.4rem" }}>
           <a className="btn btn-ghost items-center [cursor:pointer] [font-family:inherit] [font-weight:600] [transition:0.22s] [@media(max-width:340px)]:text-center" href="/destinations">View all destinations  →</a>
         </div>

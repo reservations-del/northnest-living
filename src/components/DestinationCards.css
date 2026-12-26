@@ -1,0 +1,172 @@
+/* Reference-style destination cards + details modal + dotted route */
+.nn-dgrid-wrap { position: relative; }
+.nn-dotted-route {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: .85; z-index: 2;
+}
+.nn-dgrid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.6rem;
+}
+.nn-dcard {
+  background: #fff; border: 7px solid #fff; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 26px 54px rgba(52,44,22,.17);
+  display: flex; flex-direction: column;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.nn-dcard:hover { transform: translateY(-7px) rotate(-.5deg); box-shadow: 0 38px 70px rgba(52,44,22,.24); }
+.nn-dcard-media {
+  position: relative; border: 0; padding: 0; cursor: pointer; background: #d9cfb8;
+  aspect-ratio: 16 / 11; overflow: hidden; border-radius: 22px; display: block; width: 100%;
+}
+.nn-dcard-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.nn-dcard:hover .nn-dcard-media img { transform: scale(1.06); }
+.nn-dcard-chip {
+  position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .3rem;
+  padding: .38rem .75rem; border-radius: 999px; font-size: .78rem; font-weight: 700;
+  color: #1e3320; background: rgba(255,255,255,.72);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.85); box-shadow: 0 8px 20px rgba(0,0,0,.18);
+  max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nn-dcard-chip-loc { left: 12px; bottom: 12px; }
+.nn-dcard-chip-dur { right: 12px; top: 12px; }
+.nn-dcard-body { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.nn-dcard-body h3 {
+  font-family: Lora, Georgia, serif; font-weight: 600; font-size: 1.42rem;
+  line-height: 1.15; color: #1e3320; margin: 0;
+}
+.nn-dcard-body p { margin: 0; color: #5a6355; font-size: .95rem; line-height: 1.5; flex: 1; }
+.nn-dcard-foot { display: flex; align-items: center; gap: .55rem; margin-top: .5rem; }
+.nn-dcard-details {
+  min-height: 46px; padding: .65rem 1.15rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid rgba(36,81,47,.4); background: rgba(255,255,255,.6);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #24512f; font-weight: 800; font-size: .95rem; font-family: inherit;
+  transition: background .2s, transform .2s;
+}
+.nn-dcard-details:hover { background: #24512f; color: #fdfaf2; transform: translateY(-1px); }
+.nn-dcard-add {
+  min-height: 46px; padding: .65rem 1.05rem; border-radius: 999px; cursor: pointer;
+  border: 0; background: #24512f; color: #fdfaf2; font-weight: 800; font-size: .92rem;
+  font-family: inherit; box-shadow: 0 10px 22px rgba(36,81,47,.28);
+  transition: transform .2s, background .2s;
+}
+.nn-dcard-add:hover { transform: translateY(-1px); background: #1c4226; }
+.nn-dcard-add.is-added { background: #cdea45; color: #1e3320; }
+.nn-dcard-arrow {
+  margin-left: auto; width: 48px; height: 48px; flex: none; border-radius: 50%;
+  border: 0; cursor: pointer; background: #cdea45; color: #1e3320;
+  font-size: 1.25rem; font-weight: 800; display: grid; place-items: center;
+  box-shadow: 0 10px 22px rgba(140,170,30,.4); transition: transform .25s ease;
+}
+.nn-dcard-arrow:hover { transform: rotate(-38deg) scale(1.07); }
+
+/* Details modal: glass sheet */
+.nn-modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  padding: 18px; background: rgba(23,38,24,.52);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  animation: nn-fade .25s ease;
+}
+@keyframes nn-fade { from { opacity: 0; } }
+.nn-modal {
+  position: relative; width: min(760px, 100%); max-height: min(90dvh, 900px); overflow-y: auto;
+  background: rgba(253,250,242,.9);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.85); border-radius: 32px;
+  box-shadow: 0 40px 90px rgba(10,25,12,.45); animation: nn-pop .3s ease;
+}
+@keyframes nn-pop { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.nn-modal-close {
+  position: absolute; z-index: 5; top: 14px; right: 14px; width: 46px; height: 46px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.85); cursor: pointer;
+  background: rgba(255,255,255,.75); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: 1rem; font-weight: 800; color: #1e3320;
+}
+.nn-modal-media { position: relative; aspect-ratio: 16 / 9; background: #d9cfb8; }
+.nn-modal-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nn-modal-body { padding: 1.4rem 1.6rem 1.7rem; }
+.nn-modal-eyebrow {
+  margin: 0; text-transform: uppercase; letter-spacing: .14em; font-size: .74rem;
+  font-weight: 800; color: #9a7420;
+}
+.nn-modal-body h3 {
+  font-family: Lora, Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.08; color: #1e3320; margin: .35rem 0 .8rem;
+}
+.nn-modal-body h4 { margin: 1rem 0 .5rem; color: #24512f; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+.nn-modal-highlights { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .9rem; }
+.nn-modal-highlights li { padding-left: 1.3rem; position: relative; color: #3c463a; line-height: 1.45; }
+.nn-modal-highlights li::before { content: "◎"; position: absolute; left: 0; color: #c79a3b; font-weight: 800; }
+.nn-modal-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+.nn-modal-tags span {
+  padding: .4rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
+  background: rgba(36,81,47,.09); border: 1px solid rgba(36,81,47,.16); color: #24512f;
+}
+.nn-modal-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.nn-modal-actions .is-added { background: #cdea45 !important; color: #1e3320 !important; }
+
+@media (max-width: 767px) {
+  .nn-dgrid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .nn-dcard { border-width: 6px; border-radius: 26px; }
+  .nn-modal-backdrop { padding: 0; place-items: end center; }
+  .nn-modal { width: 100%; max-height: 92dvh; border-radius: 30px 30px 0 0; }
+  .nn-modal-body { padding: 1.15rem 1.2rem 1.5rem; }
+  .nn-modal-highlights { grid-template-columns: 1fr; }
+  .nn-modal-actions .btn { flex: 1 1 100%; }
+}
+
+/* Journey steps with dotted route */
+.nn-journey-steps { padding: clamp(3rem, 7vw, 5.5rem) 0; position: relative; }
+.nn-steps-wrap { position: relative; margin-top: 2.2rem; }
+.nn-steps {
+  position: relative; z-index: 1; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem;
+}
+.nn-step {
+  position: relative; padding: 1.6rem 1.35rem 1.45rem; border-radius: 26px;
+  background: rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow: 0 22px 46px rgba(52,44,22,.13);
+}
+.nn-step:nth-child(even) { transform: translateY(26px); }
+.nn-step-dot {
+  position: absolute; top: -11px; left: 26px; width: 22px; height: 22px; border-radius: 50%;
+  background: #cdea45; border: 4px solid #fffdf6; box-shadow: 0 6px 16px rgba(90,110,20,.45);
+}
+.nn-step-n {
+  font-family: Lora, Georgia, serif; font-size: 2.6rem; line-height: 1;
+  color: rgba(36,81,47,.22); font-weight: 700; display: block;
+}
+.nn-step h3 { font-family: Lora, Georgia, serif; font-size: 1.35rem; color: #1e3320; margin: .5rem 0 .45rem; }
+.nn-step p { margin: 0; color: #5a6355; line-height: 1.55; font-size: .96rem; }
+@media (max-width: 900px) { .nn-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .nn-steps { grid-template-columns: 1fr; }
+  .nn-step:nth-child(even) { transform: none; }
+}
+
+.nn-dsearch {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: .6rem;
+  max-width: 560px; margin: 0 0 1.6rem; padding: .35rem .5rem .35rem 1.1rem;
+  border-radius: 999px; background: rgba(255,255,255,.62);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.85); box-shadow: 0 14px 34px rgba(52,44,22,.13);
+  font-size: 1.15rem; color: #24512f;
+}
+.nn-dsearch input { flex: 1; border: 0; background: transparent; outline: none; font: inherit; font-size: 1rem; min-height: 44px; color: #22301f; }
+.nn-dempty {
+  position: relative; z-index: 1; text-align: center; padding: 3rem 1.5rem; border-radius: 28px;
+  background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.85);
+}
+.nn-dempty h3 { font-family: Lora, Georgia, serif; font-size: 1.7rem; color: #1e3320; margin: 0 0 .5rem; }
+.nn-modal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.4rem; margin: 1.2rem 0 0; }
+.nn-modal-facts dt { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #9a7420; }
+.nn-modal-facts dd { margin: .2rem 0 0; color: #3c463a; line-height: 1.45; }
+@media (max-width: 767px) { .nn-modal-facts { grid-template-columns: 1fr; } }
+
+.nn-modal-media .nn-dcard-chip-dur { right: 72px; }

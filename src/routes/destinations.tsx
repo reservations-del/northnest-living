@@ -5,6 +5,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/destinations.css?raw";
+import { DestinationsGrid } from "../components/DestinationCards";
 
 export const Route = createFileRoute("/destinations")({
   head: () => ({ meta: [
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/destinations")({
 function Index() {
   const mobileMenu = useSiteMenu();
   const { state: rawState } = Route.useSearch();
-  const state = ["arunachal", "assam", "meghalaya", "nagaland"].includes(rawState ?? "") ? rawState : undefined;
+  const state = ["arunachal", "assam", "meghalaya", "nagaland", "manipur", "mizoram", "tripura"].includes(rawState ?? "") ? rawState : undefined;
   const [selectedTrips, setSelectedTrips] = useState<string[]>([]);
   const toggleTrip = (title: string) => setSelectedTrips((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title]);
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
@@ -99,7 +100,11 @@ function Index() {
               </div>
             </div>
           </div>
-          <ImportedSection state={state} selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
+          <section className="escapes-body"><div className="wrap">
+            <p className="count [font-size:0.86rem] [font-weight:600]"><strong>{state === "arunachal" ? 16 : state === "assam" ? 13 : state === "meghalaya" ? 9 : state === "nagaland" ? 4 : state ? 0 : 42}</strong> destinations — tap Details on any card to see what is included</p>
+            {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "experience" : "experiences"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(toggleTrip)}>Clear</button></div>}
+            <DestinationsGrid state={state} selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
+          </div></section>
           <section className="escapes-cross scenic-outro text-center [color:var(--ink)]">
             <div className="wrap">
               <p>Prefer a fuller trip? Browse <a href="/journeys">our journeys</a> to see routes that already fold these activities into a few well-held days.</p>
@@ -151,7 +156,7 @@ function ImportedSection({ state, selectedTrips, onToggleTrip }: { state: string
   return (
     <section className="escapes-body">
       <div className="wrap">
-        <p className="count [font-size:0.86rem] [font-weight:600]"><strong>{state === "arunachal" ? 16 : state === "assam" ? 13 : state === "meghalaya" ? 9 : state === "nagaland" ? 4 : 42}</strong> destinations</p>
+        <p className="count [font-size:0.86rem] [font-weight:600]"><strong>{state === "arunachal" ? 16 : state === "assam" ? 13 : state === "meghalaya" ? 9 : state === "nagaland" ? 4 : state ? 0 : 42}</strong> destinations</p>
         {selectedTrips.length > 0 && <div className="trip-selection-summary" aria-live="polite"><div><strong>{selectedTrips.length} {selectedTrips.length === 1 ? "experience" : "experiences"} added to your trip</strong><p>{selectedTrips.join(" · ")}</p></div><Link className="btn btn-primary" to="/plan" search={{ selected: selectedTrips.join("||") }}>Plan this trip</Link><button type="button" onClick={() => selectedTrips.forEach(onToggleTrip)}>Clear</button></div>}
         <div className="escape-grid gap-[1.4rem]">
           {(!state || state === "arunachal") && (

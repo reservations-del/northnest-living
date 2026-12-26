@@ -123,7 +123,11 @@
   display: flex;
   gap: 18px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  cursor: grab;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   padding: 1.3rem max(1.5rem, calc((100vw - 1180px) / 2)) 2.2rem;
@@ -307,3 +311,8 @@
     display: none;
   }
 }
+
+.nn-hero-cards.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.nn-hero-cards.is-dragging .nn-hero-card { pointer-events: none; }
+.nn-hero-card { will-change: transform; }
+.nn-hero-card img { -webkit-user-drag: none; user-select: none; }

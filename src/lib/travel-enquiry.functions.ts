@@ -51,10 +51,16 @@ export const submitTravelEnquiry = createServerFn({ method: "POST" })
       `Trip details: ${JSON.stringify(answers, null, 2)}`,
     ].join("\n");
 
-    await notifyOwner(
-      { subject, text: details, replyTo: data.email },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `travel-enquiry-${saved.id}` },
-    );
+    // Enquiry is already saved; an email failure must not fail the submission
+    // (otherwise the visitor retries and creates duplicate enquiries).
+    try {
+      await notifyOwner(
+        { subject, text: details, replyTo: data.email },
+        { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `travel-enquiry-${saved.id}` },
+      );
+    } catch (error) {
+      console.error("Enquiry saved but owner email failed", error);
+    }
 
     return { ok: true as const };
   });

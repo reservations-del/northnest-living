@@ -29,8 +29,8 @@ const STATES: MapState[] = [
     key: "meghalaya",
     name: "Meghalaya",
     description: "Living root bridges, waterfalls and clouds.",
-    image: "/site-assets/6ec28af4ddced0ab.webp",
-    alt: "Waterfall and clear pool near Cherrapunji, Meghalaya",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Double_decker_living_root_bridge_01.jpg?width=1920",
+    alt: "Double-decker living root bridge in Meghalaya",
     href: "/destinations?state=meghalaya",
     width: 760,
     mobileWidth: 340,
@@ -43,15 +43,12 @@ const STATES: MapState[] = [
     key: "assam",
     name: "Assam",
     description: "Tea gardens, river islands, one-horned rhino country and gibbon forests.",
-    image: "/site-assets/4ba2bd7013f5c93b.avif",
-    alt: "A one-horned rhino grazing in golden morning mist in Assam",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/An_Indian_rhinoceros_%28Rhinoceros_unicornis%29%2C_also_known_as_the_greater_one-horned_rhinoceros%2C_at_Kaziranga_National_Park%2C_Assam%2C_India.jpg?width=1920",
+    alt: "One-horned rhinoceros at Kaziranga National Park, Assam",
     href: "/destinations?state=assam",
     width: 780,
     mobileWidth: 340,
-    preserve: "xMaxYMid slice",
-    imgScaleY: 1.3,
-    imgOffsetY: -0.33,
-    imgOffsetX: 0,
+    preserve: "xMidYMid slice",
     viewBox: "71.0 222.7 704.5 481.1",
     box: { x: 71.0, y: 222.7, w: 704.5, h: 481.1 },
     path: "m341.57 362.81l1.2 0.4h8.01l6.8-2.8 2.41 1.2 2.8-0.8v-2l5.6-1.2 5.2 1.2 1.21-2.4h1.6l2-2.01 6.4-0.8 5.61 1.2 3.2-0.4 6.8-3.2v-2.8l1.2-3.6 6.01 1.6 6.4-0.8 7.21 2.4 4 0.8 4.8 2.8v2.4l8.81 4.01 2.4 2 5.6-1.2 2.4 1.2 2.01-1.6 8-1.2 4.4-1.2 4.81-0.8 8.8-1.21 10.81 1.21 2.4 2h2.4l4.01-1.2 6.4-0.4 4.4-1.61 5.61-0.8 4.8-6 5.2-2.8 4.81-3.2 2.8-1.2-1.2-2.41v-2.8l-2.4-1.6 0.4-2 2-2.4 1.6-0.4 2.8-3.2 4-5.21 4.01-4 2-2.8 4.8-4.81 6.4-3.6 2.81-4.8 8-8.01v-1.2l4-2.4 7.21-3.2-0.4-4.4-3.2-2.01-0.4-3.2-1.2-0.4 2.4-3.6 3.2-0.4-1.2 2.8 3.6 2.8h2.8l6.01 1.6 2.4-1.2h1.6l2-1.6 3.6 3.61 5.21-0.81 2.8-2 5.2-1.6 2-2 5.21-0.8 0.8-1.6 5.6-3.2h2.4l2.4 0.8 5.61-4.41h2.8l3.2-1.6 1.2-3.6 2.8-0.4 4.81-1.6 6.4-2 5.6-0.8 1.61-1.6 20.01-7.21 8.8-2.8 7.61 3.6 14.41-4.8 2.8-4 2.4-1.2 0.8-2.41h2l2.01-2 24.01-2.4 16.41 1.2-2.8 3.2 0.4 2.01-3.6 5.2-5.2 5.2-2.41 1.2-3.2 2.81-2.4 4.4-2.4 2 0.8 2-3.2 1.6 1.2 1.2 0.4 2.4 2.4 1.21-1.6 1.6v2l2.4 1.6-1.6 2 1.2 3.2 2.8 0.4-0.4 2.8 4.4 3.61h2.41l-0.4 6.4-0.4 3.6-1.61 1.2-1.2 4.01h1.6l2.01-2 2 4 1.2-3.2 2.4-0.8 4.4 1.2 2.8 4 1.61 3.6-2.41 2.8-2.4 1.6-0.8 2.41-6 3.2-1.2 3.6-2.81-0.4-1.2-3.2-5.6 1.6h-2.8l-5.61 1.6-0.8 0.8-4.4 0.4-5.2 2.4-5.21 0.8-1.6-2.4-4.4-2.4-5.2 2.8-3.2 4.8 1.2 2.01-0.4 4.4-0.8 2.4-4.41 0.8-1.2 1.6-4.4 0.4-6.41 4-3.6 3.21v0.8l-3.2 2.4-0.8-1.6-2.8 1.2-2-1.2-4.41 4.4-4.4 2.8-0.4 2-2.8 2.01-5.21 1.6-2 1.6-4 0.8-2.8-3.2-2.8 0.8-2-0.4-3.21 1.2-1.6 2-2 4.4-3.6 3.2-0.8 3.61-1.2 2.4-3.2 1.2-1.61 2.8-1.2-1.2-1.6 2-4.8 4-3.6 1.2-3.61 0.4-1.2-2.4-2 1.6v2.81l-5.2-0.81-2.8 1.21-0.4 1.6-2 1.6-3.21 0.4-1.6 4-4.8 2.8-0.4 1.6 0.8 2.41-2 6.4-2 2-2.8 0.8v1.6l-3.21 2-0.8 2-2.4-2.4-0.8-3.2-0.4-6.8-2 2.4-2.8 4-2.8 2.4-1.21 2.8-1.6 0.8-1.2 3.61 0.4 5.2-1.6 3.6v2.4h-2.8l-3.6 1.61-0.4 2.4-3.6 6-2.01 0.4-1.2 2.8-0.8 3.61-2.4 2-1.2 3.6 0.4 1.2-2 8.01 0.4 1.2-2.8 3.6-1.2 4.4 0.4 4 1.2 1.61 1.6 4-2.4 2.8-4.81 2-2.8 2.8-0.8 2.4-3.6-2-2.8 2-0.8 2.41-2.4 1.2-2.01-3.61 2.01-8-1.21-5.6-2 0.4-2 2-6.8 3.6 0.4 2.4 1.6 4.4-2.4 1.2-0.8 1.61-3.21 0.8-2 2.4-0.8 2.8-4 2.8-4.4 3.6v3.21l-2.8 2-4.01 4.8h-2l-5.2 2.8-1.2 3.2h-1.6l-2.01 3.21-3.2 0.8-1.2 1.6 2.8 2.8 1.6 3.2 2.01 1.6v2l2.8 2.01h2l2.4 1.6 0.8 3.6 1.6 3.6-2.8 4.4 0.4 2.41 2 2-1.6 1.6-1.6 0.4-4.8 3.6-1.6 2.4v1.2l-3.61 6.01-0.8 2.4 0.4 2.4-1.6 5.6-1.6 0.8-2.8 5.21-3.2-0.4-2 4-0.4 1.6 2 4.4-0.4 2.01-1.6 0.8 0.8 3.2-2.01 2.4v1.6l-4.4 4.8v4.81l-4 1.6-2.8-1.6-2 0.4-2.81 11.2 1.21 5.21-1.61 2.4 0.4 4.4-1.6 1.6 2.4 1.6-4.8 4.81v2.8l-1.6 2.8 1.2 2.4-1.2 2-0.4 3.61 0.8 2.4-4.4 0.8-2.4-0.8-2 1.6h-2.81l-2.4-2-0.8 2.4-2.4-1.2-2.4 0.4-1.6 2-4.81-4.4-4-12.01-4 8.01-1.6 6-2.8 5.6-3.61 1.6-1.2 2.01-2.4-0.81-0.4 2.81v2.8l-1.2 4-2.4 1.2-4-0.4-0.4 2.8-2.01 6.01h-1.6l-0.8 0.4 0.4 0.8-0.8-0.4v0.8h-1.6-0.4l-0.4 0.4v0.4l-0.8 1.6-0.8 0.8-0.4-0.4-2.4-2-0.4 0.4-0.4-1.6v-1.2l-1.6-2.4 0.4-7.21-5.21 0.4-6.8-0.4-2 0.4h-9.21l5.6-13.21 1.21-3.2-2.01-4v-2l-2.8-2.81v-5.2l0.4-7.2 0.8-4.41 0.8-3.6 0.4-2.8 1.2-4.4 4.01-5.61-1.6-0.8 1.2-2.4-0.4-2.4-1.2-2.8-0.4-2.8-2.41-0.81-1.2-1.6-0.4-2.8 1.2-1.6-0.8-3.2 7.61 0.4 3.6 3.6 2-0.4 3.2 3.2 2.41-0.8h3.2l5.2-1.6 0.8-4.4-0.8-2.8-3.6-1.2 1.2-2.41-1.2-1.2-2.8 0.8-1.2-3.2 1.2-4-0.8-0.4 2.8-1.2 1.6-2 1.6-3.61 0.4-2.4h4.4v-4l3.21 1.2 2.8-0.4 4.4 2 2.4-4 1.6-0.4 0.8-2.4 1.2-1.2 8.01-2.8 3.2 0.4 2.8-2.41-3.6-1.2-0.8-2 0.8-2.4 2.4-2-0.8-2.8v-2.8l-2.8-0.4-2.4-4.81h-2l-2-1.6-2.81-3.6-1.6 0.8-1.2-2.4-4.8 1.6v-3.6l-0.8-2.81-2.8 0.8-0.4-2 1.2-2 4.4-2.4 2.8-2.4 1.6-6-2.4-0.41-0.8 2.41-2.4 0.4-2.4 1.6-2.8-2.8-0.4-4.41-6.81-2-1.6-4.4-2-2-3.2-0.8-0.8-2.8 1.6-1.21-2.8-2.4-4.81-0.8-3.6 2.4-3.6 0.4-4 1.61-3.61 0.4-1.2-0.81-1.6 2.01-4.4 3.6-1.6-5.2 0.8-4.01-1.6-4.8 0.4-3.6 3.2-4.81v-2.4l4.8-3.6-0.4-1.2-4.4 0.4-2.4-0.8-0.4-3.6 0.8-2.41 3.2-2.8h0.8l6-5.2 5.21-5.6-3.2 1.2-3.61 0.4-3.2-1.2-2.4 0.8-1.2-1.6-3.2 1.6-1.6 2.4-4.41-0.4-4.4 2-2-0.8-4.8-0.4-1.61 2-4.8 1.6-0.8 1.6-2-3.2-2.8-0.4-1.6-3.2 0.8-5.21-6.01-2.4-3.2 3.6-1.6-0.4-2 2.41-3.2 1.6-0.8 3.6-0.4 9.21-5.21 6-2.4-1.2-4-3.2 2-0.4 0.8-2.41-1.6-2.8 0.8-4.4-1.2-0.4-2.4 0.8-3.21-0.8-0.4 2.8-1.6 3.6-1.6 1.61-2 0.4 0.4 2-2 2.4-0.4 2.8-1.6 0.8-1.6 4-3.2 2-3.21-1.6-6.8 2-2 0.81-2.8 4.4-3.21 6h-2.4l-3.2 2.8-4-2v-2.8l-0.8-1.6 2.4-7.61-5.61-1.2-3.6 2.01-6 0.8v-2.41l-1.6-0.4-3.2 3.21-2.01-0.4 1.2-4.01 1.61-0.8-1.61-2.4-3.2-0.4h-2l-0.8-5.6-4.8-1.2 0.4 3.6-4-4.4-1.21 1.2-5.6-0.8-2.4 0.8-2 4-4.4-0.8v-3.2l-2.81-1.2h-3.2l-1.2 1.6-5.2 2.4 0.4-2.4-5.61-2.4-0.8 2.4-2 1.2-3.2 3.2-0.8-0.8 1.6-2.8 0.4-3.2-3.2-4.81-3.2-2.4-2.01 2-3.2 1.2-3.6-2.8-3.6 0.4-3.6 2.4-0.8 2-4.01 1.2-8 1.21-2-0.4h-8.81l-1.6 2h-0.4l-0.4 1.6-1.2 0.4-0.4 0.8h-0.8l-0.8 0.4-0.4 0.4-0.8 1.6-2.81 0.4-1.2 0.8-0.4 2h0.8l0.4 0.8-1.2 2-1.6 0.4 0.4 0.4-3.6 2.01h-2l-0.4 0.8v0.4l0.4 0.8 0.4 3.2v1.2l-4 4-2.01-0.4-0.4 2 2.01 2.41 0.4 0.4 1.6 1.6 1.2 1.6 0.4 2.4 3.6 2.4 2 2 0.8-0.4 1.6 2-1.6 2.4-1.2 0.41-1.6-0.81-0.8 2.01-6 1.6-3.61 0.4-0.8 1.2-0.8 0.8 1.6-8.01v-2.4l-1.2-3.6-2-3.2v-2.8l-2-0.4-0.8-2.81 1.6-2.8-1.6-6.4-1.6-0.8 1.6-2.81v-1.6l2.4-4.4 3.2-3.6 0.4-3.2-6 0.4 1.2-2.81 3.6-0.8-2.4-2-0.4-2.4-2.4-0.4-1.2-3.6-3.2-6.01 0.4-1.6-3.21-1.2 1.21-1.6-2.41-4-2.8 0.4-0.4-1.6 1.2-0.8h0.4l-2-0.4-1.2 0.4-0.4-0.4-0.8-1.6 1.6 0.4 0.8-0.4-0.4-2h1.2v-1.21l-0.8 0.4-2-0.4v-0.4l0.8 0.4 0.8-1.2 0.4-0.8 1.2-0.8-1.2-0.8v-1.2l-0.8-0.4-0.8-0.4 0.8-0.4 0.8 0.8h1.6l0.4-0.8-1.6-2.8-0.4-1.6 0.8-0.8-0.4 1.6 2.8 0.4 1.2 0.4 0.4-0.4-0.8-3.6 0.8 0.4 2.41-1.6v-2.81l4.8-1.6 3.2-2-1.2-3.2 1.2-2.8 1.6-2v-2.01l-2-2.8 0.4-4 0.8-1.2 0.4-4.8 1.2-1.6v-3.61l-1.6-0.4-0.8-2 2-1.6-0.8-1.6 0.4-3.2-1.6-2.4 0.8-4.01 2.8 1.6h7.61l4.8-1.2 6.01 0.4 7.6-2.4 6.81-2.8-0.81-4 1.61-3.61 3.2-2.8h4l3.2 1.2 2.4-0.4 3.61-3.2 1.2-2.4 6-0.8 1.2 0.4 3.6 3.2 12.01 9.21 7.21 0.8 2 2 3.6-0.4 2 1.2h3.6l0.81-0.8h6.8l7.6-0.4h2.81l10.8-1.2 6.41 1.2 4-4.8 4.4 1.2 5.61-0.4 8.8 0.8 3.61 2.4 4.4 0.8 4.8-2.8 2.4-4.01h0.8l7.61 5.21 1.6 0.4 10.81-2 3.6-2 6 2 2-0.8h3.21l8.4-5.21 3.2-2.8 2.41-4.4 4.8-0.4 6 3.6 3.6 3.6 3.61 0.8 4 0.4 4.8-2.8zm-245.36 165.71l0.4 0.8v2l0.8 2.8-1.2 1.61h-1.6l0.8-4.81z",
@@ -60,7 +57,7 @@ const STATES: MapState[] = [
     key: "arunachal",
     name: "Arunachal Pradesh",
     description: "Himalayan monasteries, high passes and wild valleys.",
-    image: "/site-assets/e7a6baffd0f6fba6.webp",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tawang_Monastery_%28Tibetan_Buddhist%29.jpg?width=1920",
     alt: "Tawang Monastery in Arunachal Pradesh",
     href: "/destinations?state=arunachal",
     width: 780,
@@ -74,7 +71,7 @@ const STATES: MapState[] = [
     key: "nagaland",
     name: "Nagaland",
     description: "Dzukou Valley's green hills, Kohima heritage and the Hornbill season.",
-    image: "/site-assets/96b0e3ff45679f50.webp",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg?width=1920",
     alt: "Green rolling hills of Dzukou Valley, Nagaland",
     href: "/destinations?state=nagaland",
     width: 500,
@@ -88,8 +85,8 @@ const STATES: MapState[] = [
     key: "manipur",
     name: "Manipur",
     description: "Loktak's floating phumdis, Imphal's women-run market and the Sangai deer.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/A_view_of_Loktak_Lake.jpg/960px-A_view_of_Loktak_Lake.jpg",
-    alt: "Floating phumdis on Loktak Lake, Manipur",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/A_home_on_Loktak_Lake_Moirang_Manipur_India.jpg?width=1920",
+    alt: "Floating phumdi islands and a stilt hut on Loktak Lake, Manipur",
     href: "/destinations?state=manipur",
     width: 480,
     mobileWidth: 290,
@@ -102,8 +99,8 @@ const STATES: MapState[] = [
     key: "mizoram",
     name: "Mizoram",
     description: "Blue ridgelines, bamboo-forest villages and the easy warmth of Aizawl.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Aizawl_City_in_2023.jpg/960px-Aizawl_City_in_2023.jpg",
-    alt: "Aizawl city spread over green hills, Mizoram",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/View_from_Reiek_top.jpg?width=1920",
+    alt: "Green layered hills and cloud sea from Reiek top, Mizoram",
     href: "/destinations?state=mizoram",
     width: 255,
     mobileWidth: 185,
@@ -116,7 +113,7 @@ const STATES: MapState[] = [
     key: "tripura",
     name: "Tripura",
     description: "Ujjayanta Palace, the lake palace of Neermahal and Unakoti's rock carvings.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Neermahal_Palace_on_Rudrasagar_02.jpg/960px-Neermahal_Palace_on_Rudrasagar_02.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg?width=1920",
     alt: "Neermahal lake palace on Rudrasagar lake, Tripura",
     href: "/destinations?state=tripura",
     width: 390,
@@ -310,6 +307,11 @@ export function MapSlider() {
           />
         ))}
       </div>
+      <p className="nn-map-credits">
+        State photos via Wikimedia Commons (CC BY / CC BY-SA): Joydeep Chakraborty, Chiranjeeb
+        Baul, Vikramjit Kakati, Samudra Bikash Hazarika, Sharada Prasad CS, Bodhisattwa, Kingshuk
+        Mondal.
+      </p>
     </section>
   );
 }
