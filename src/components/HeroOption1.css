@@ -1,0 +1,309 @@
+/* Option 1 hero: cream background, state circles, curved 9:16 card row. */
+.nn-hero {
+  background:
+    radial-gradient(ellipse 70% 45% at 12% 0%, rgba(199, 154, 59, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 92% 8%, rgba(63, 95, 58, 0.1), transparent 70%),
+    linear-gradient(180deg, #faf5ea 0%, #f6efe0 55%, #f3ead7 100%);
+  color: #22301f;
+  overflow: hidden;
+  padding: 2rem 0 1.4rem;
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+.nn-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.nn-hero-heading {
+  font-family: Lora, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #1e3320;
+  margin: 0 auto;
+  max-width: 16em;
+  text-wrap: balance;
+}
+
+.nn-hero-heading em {
+  font-style: italic;
+}
+
+.nn-hero-sub {
+  margin: 1rem auto 0;
+  max-width: 44rem;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: #4c5546;
+  text-wrap: balance;
+}
+
+.nn-hero-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nn-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.7rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.nn-hero-btn-primary {
+  background: #24512f;
+  color: #fdfaf2;
+  box-shadow: 0 10px 24px rgba(36, 81, 47, 0.28);
+}
+
+.nn-hero-btn-primary:hover {
+  background: #1c4226;
+  transform: translateY(-1px);
+}
+
+.nn-hero-btn-outline {
+  background: rgba(255, 255, 255, 0.55);
+  color: #24512f;
+  border: 1.5px solid rgba(36, 81, 47, 0.45);
+}
+
+.nn-hero-btn-outline:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* Circular state chips */
+.nn-hero-chips {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.2rem, 5vw, 4.5rem);
+}
+
+.nn-hero-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #33402f;
+}
+
+.nn-hero-chip img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fffdf6;
+  box-shadow: 0 8px 20px rgba(60, 50, 25, 0.22);
+}
+
+/* Curved horizontal scrolling 9:16 cards */
+.nn-hero-cards-wrap {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.nn-hero-cards {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.3rem max(1.5rem, calc((100vw - 1180px) / 2)) 2.2rem;
+  scroll-padding-left: max(1.5rem, calc((100vw - 1180px) / 2));
+}
+
+.nn-hero-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.nn-hero-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(186px, 13.8vw, 206px);
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 22px 44px rgba(52, 44, 22, 0.28);
+  background: #d9cfb8;
+}
+
+/* Gentle arc: centre cards higher, side cards lower and slightly tilted. */
+.nn-hero-card:nth-child(1) { transform: translateY(30px) rotate(-4deg); }
+.nn-hero-card:nth-child(2) { transform: translateY(14px) rotate(-2deg); }
+.nn-hero-card:nth-child(3) { transform: translateY(2px) rotate(-0.5deg); }
+.nn-hero-card:nth-child(4) { transform: translateY(2px) rotate(0.5deg); }
+.nn-hero-card:nth-child(5) { transform: translateY(14px) rotate(2deg); }
+.nn-hero-card:nth-child(6) { transform: translateY(30px) rotate(4deg); }
+
+.nn-hero-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nn-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(14, 26, 16, 0.78));
+}
+
+.nn-hero-card-label {
+  position: absolute;
+  z-index: 1;
+  left: 1.1rem;
+  right: 0.8rem;
+  bottom: 1rem;
+  color: #fff;
+  text-align: left;
+}
+
+.nn-hero-card-label h2 {
+  color: #fff;
+  font-family: Lora, Georgia, serif;
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.nn-hero-card-label p {
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nn-hero-controls {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  max-width: 1180px;
+  margin: -1.2rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.nn-hero-controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 81, 47, 0.35);
+  background: rgba(255, 255, 255, 0.8);
+  color: #24512f;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.nn-hero-controls button:hover {
+  background: #fff;
+}
+
+/* Phone: minimum 3 cards visible at once, each 9:16, 4th card peeking. */
+@media (max-width: 640px) {
+  .nn-hero {
+    padding: 2.2rem 0 1.4rem;
+  }
+
+  .nn-hero-inner {
+    padding: 0 1.1rem;
+  }
+
+  .nn-hero-heading {
+    font-size: clamp(2rem, 9.5vw, 2.5rem);
+  }
+
+  .nn-hero-sub {
+    font-size: 0.98rem;
+    margin-top: 1rem;
+  }
+
+  .nn-hero-actions {
+    margin-top: 1.25rem;
+  }
+
+  .nn-hero-btn {
+    padding: 0.75rem 1.35rem;
+    font-size: 0.95rem;
+  }
+
+  .nn-hero-chips {
+    margin-top: 1.7rem;
+    gap: 0.9rem;
+    justify-content: space-between;
+  }
+
+  .nn-hero-chip {
+    font-size: 0.72rem;
+    gap: 0.35rem;
+  }
+
+  .nn-hero-chip img {
+    width: 50px;
+    height: 50px;
+    border-width: 2px;
+  }
+
+  .nn-hero-cards {
+    gap: 10px;
+    /* 16px side padding + 3 full cards + 2 gaps + peek of the 4th card */
+    padding: 1.5rem 16px 2rem;
+    scroll-padding-left: 16px;
+  }
+
+  .nn-hero-card {
+    /* 3 cards visible + peek: (100vw - 16px left pad - 2x10px gaps - ~28px peek) / 3 */
+    width: calc((100vw - 64px) / 3);
+    max-width: 30vw;
+    border-radius: 16px;
+    box-shadow: 0 14px 28px rgba(52, 44, 22, 0.26);
+  }
+
+  .nn-hero-card:nth-child(1) { transform: translateY(14px) rotate(-3deg); }
+  .nn-hero-card:nth-child(2) { transform: translateY(6px) rotate(-1.5deg); }
+  .nn-hero-card:nth-child(3) { transform: translateY(0) rotate(0deg); }
+  .nn-hero-card:nth-child(4) { transform: translateY(0) rotate(0deg); }
+  .nn-hero-card:nth-child(5) { transform: translateY(6px) rotate(1.5deg); }
+  .nn-hero-card:nth-child(6) { transform: translateY(14px) rotate(3deg); }
+
+  .nn-hero-card-label {
+    left: 0.6rem;
+    right: 0.4rem;
+    bottom: 0.6rem;
+  }
+
+  .nn-hero-card-label h2 {
+    font-size: 0.98rem;
+  }
+
+  .nn-hero-card-label p {
+    font-size: 0.62rem;
+    margin-top: 0.18rem;
+  }
+
+  .nn-hero-controls {
+    display: none;
+  }
+}

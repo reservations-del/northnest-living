@@ -8,6 +8,7 @@ import { useTravelEnquiry } from "../lib/use-travel-enquiry";
 import { travelEnquirySchema } from "../lib/travel-enquiry";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/index.css?raw";
+import { HeroOption1 } from "../components/HeroOption1";
 
 function toggleAccordionItem(event: ReactMouseEvent<HTMLButtonElement>) {
   const item = event.currentTarget.closest(".accordion-item");
@@ -106,7 +107,7 @@ function Index() {
         <div className={"nav-scrim [@media(max-width:949px)]:fixed [@media(max-width:949px)]:[background:rgba(43,46,38,0.45)] [@media(max-width:949px)]:[inset:0px] [@media(max-width:949px)]:[z-index:90]" + (mobileMenu.isOpen ? " show" : "")} aria-hidden="true" onClick={mobileMenu.close} />
         <ImportedAsideMenu isOpen={mobileMenu.isOpen} onClose={mobileMenu.close} />
         <main id="top">
-          <ImportedSectionTheNortheastOfIndia />
+          <HeroOption1 />
           <div className="promise [background:var(--green-800)] [color:var(--cream-light)]">
             <div className="wrap items-center flex-wrap justify-center text-center [gap:1rem]">
               <p className="promise-wide [font-weight:400]">Northeast India is stunning, and hard to plan from afar. <span className="serif-i [color:var(--gold-text)]">We handle the permits, the safety and the logistics,</span> so you arrive knowing exactly what you're walking into.</p>
