@@ -9,6 +9,7 @@ import { travelEnquirySchema } from "../lib/travel-enquiry";
 import { useSiteMenu } from "../lib/use-site-menu";
 import capturedCSS from "../styles/pages/index.css?raw";
 import { HeroOption1 } from "../components/HeroOption1";
+import { MapSlider } from "../components/MapSlider";
 
 function toggleAccordionItem(event: ReactMouseEvent<HTMLButtonElement>) {
   const item = event.currentTarget.closest(".accordion-item");
@@ -114,7 +115,7 @@ function Index() {
               <p className="promise-phone [font-weight:400]">Northeast India is stunning but complex. <span className="serif-i [color:var(--gold-text)]">We handle the logistics</span> so you arrive knowing exactly what to expect.</p>
             </div>
           </div>
-          <ImportedSectionSevenStatesKnownDeeply />
+          <MapSlider />
           <ImportedSectionSignatureJourneys selectedTrips={selectedTrips} onToggleTrip={toggleTrip} />
           <ImportedSectionWaysToTravelWith />
           <ImportedSectionOurDestinations />
