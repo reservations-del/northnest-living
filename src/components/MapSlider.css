@@ -62,7 +62,7 @@
 
 .nn-map-stage {
   position: relative;
-  height: 575px;
+  height: 600px;
   margin-top: 1.2rem;
   touch-action: pan-y;
 }
@@ -73,7 +73,7 @@
   top: 50%;
   width: min(var(--nn-w), 78vw);
   transform: translate(-50%, -50%)
-    translateX(calc(var(--nn-offset) * clamp(360px, 50vw, 720px))) scale(1);
+    translateX(calc(var(--nn-offset) * clamp(280px, 30vw, 460px))) scale(1);
   opacity: 1;
   transition:
     transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1),
@@ -82,8 +82,8 @@
 }
 
 .nn-map-slide.is-side {
-  transform: translate(-50%, -46%)
-    translateX(calc(var(--nn-offset) * clamp(360px, 50vw, 720px))) scale(0.66);
+  transform: translate(-50%, -44%)
+    translateX(calc(var(--nn-offset) * clamp(280px, 30vw, 460px))) scale(0.74);
   opacity: 1;
 }
 
@@ -92,7 +92,7 @@
 }
 
 .nn-map-slide.is-side .nn-map-shape {
-  opacity: 0.52;
+  opacity: 0.62;
   filter: saturate(0.85) drop-shadow(0 20px 28px rgba(58, 66, 38, 0.22));
 }
 
@@ -105,15 +105,15 @@
 
 .nn-map-side-label {
   position: absolute;
-  bottom: 4%;
-  width: 240px;
+  bottom: -72px;
+  width: 230px;
   color: #2c4228;
 }
 .nn-map-side-label.is-left {
-  left: 58%;
+  left: 8%;
 }
 .nn-map-side-label.is-right {
-  right: 58%;
+  left: 40%;
   text-align: left;
 }
 .nn-map .nn-map-side-label h3 {
@@ -133,20 +133,19 @@
 .nn-map-caption {
   position: absolute;
   z-index: 4;
-  left: max(1.25rem, calc(50% - 356px));
-  bottom: 22px;
-  width: min(364px, calc(100vw - 2.5rem));
-  padding: 1.35rem 1.5rem 1.5rem;
-  border-radius: 26px;
+  left: max(1.25rem, calc(50% - 362px));
+  bottom: 30px;
+  width: min(385px, calc(100vw - 2.5rem));
+  padding: 3rem 3.2rem 3.6rem 1.4rem;
+  margin: -3rem -3.2rem -3.6rem -1.4rem;
   color: #fdfaf0;
-  background: linear-gradient(
-    112deg,
-    rgba(30, 52, 32, 0.66),
-    rgba(30, 52, 32, 0.34) 72%,
-    rgba(30, 52, 32, 0.18)
+  background: radial-gradient(
+    ellipse 52% 58% at 42% 52%,
+    rgba(16, 35, 26, 0.55) 0%,
+    rgba(16, 35, 26, 0.32) 48%,
+    rgba(16, 35, 26, 0) 72%
   );
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  text-shadow: 0 1px 14px rgba(10, 24, 16, 0.55), 0 1px 3px rgba(10, 24, 16, 0.5);
   animation: nn-map-caption-in 0.55s ease both;
 }
 
@@ -224,10 +223,10 @@
   transform: translateY(-50%) scale(1.05);
 }
 .nn-map-arrow.is-prev {
-  left: clamp(0.8rem, 3.5vw, 3.4rem);
+  left: clamp(0.8rem, 2.2vw, 2.2rem);
 }
 .nn-map-arrow.is-next {
-  right: clamp(0.8rem, 3.5vw, 3.4rem);
+  right: clamp(0.8rem, 2.2vw, 2.2rem);
 }
 
 .nn-map-dots {
@@ -254,36 +253,46 @@
 
 @media (max-width: 760px) {
   .nn-map {
-    padding: 3rem 0 2.2rem;
+    padding: 3rem 0 6.2rem;
   }
   .nn-map-stage {
-    height: 515px;
+    height: 478px;
     margin-top: 0.6rem;
   }
   .nn-map-slide {
-    top: 42%;
-    width: min(var(--nn-mw), 88vw);
+    top: 36%;
+    width: 96vw;
     transform: translate(-50%, -50%)
-      translateX(calc(var(--nn-offset) * 64vw)) scale(1);
+      translateX(calc(var(--nn-offset) * 82vw)) scale(1);
   }
   .nn-map-slide.is-side {
     transform: translate(-50%, -46%)
-      translateX(calc(var(--nn-offset) * 64vw)) scale(0.62);
-    opacity: 0.45;
+      translateX(calc(var(--nn-offset) * 82vw)) scale(0.66);
+    opacity: 0.4;
   }
   .nn-map-side-label {
     display: none;
   }
+  .nn-map-shape {
+    max-height: 298px;
+  }
   .nn-map-caption {
-    left: 1rem;
-    right: 1rem;
-    bottom: 8px;
-    width: auto;
-    padding: 1.1rem 1.25rem 1.25rem;
+    left: 1.1rem;
+    right: auto;
+    bottom: 14px;
+    width: min(325px, 88vw);
+    padding: 2.2rem 2.4rem 1.8rem 1.1rem;
+    margin: -2.2rem -2.4rem -1.8rem -1.1rem;
+    background: radial-gradient(
+      ellipse 62% 58% at 38% 52%,
+      rgba(16, 35, 26, 0.62) 0%,
+      rgba(16, 35, 26, 0.38) 50%,
+      rgba(16, 35, 26, 0) 74%
+    );
   }
   .nn-map .nn-map-caption h3 {
   color: #fdfaf0;
-    font-size: 2.2rem;
+    font-size: 2.05rem;
   }
   .nn-map .nn-map-caption p {
     font-size: 0.94rem;
@@ -292,7 +301,7 @@
   .nn-map-arrow {
     width: 48px;
     height: 48px;
-    top: 42%;
+    top: 36%;
   }
   .nn-map-arrow svg {
     width: 20px;
