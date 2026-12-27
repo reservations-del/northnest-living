@@ -1,0 +1,27 @@
+{
+  // NorthNest on Cloudflare Workers (free plan), test URL first.
+  // Build first: bun run build  (nitro cloudflare-module preset -> .output/)
+  // Then deploy: npx wrangler deploy
+  // No custom domain/routes yet: northnest.in stays untouched until the
+  // workers.dev test URL is verified.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "northnest",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
