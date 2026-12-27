@@ -314,3 +314,74 @@
     text-wrap: balance;
   }
 }
+
+/* ---- v6 (2026-12-27): card footer buttons never overlap + next-card peek ----
+   Bug: .trip-foot was nowrap with flex-shrink:0 buttons, so Pricing +
+   Add to trip + View journey overflowed the card and overlapped/clipped
+   on his iPhone. Fix for ALL screens: pricing own area, buttons flexible
+   row below/beside, text always inside the pill. */
+.btn { max-width: 100%; box-sizing: border-box; }
+.trip-foot, .escape-foot {
+  display: flex !important; flex-wrap: wrap !important;
+  align-items: center !important; gap: 10px 12px !important;
+  min-width: 0;
+}
+.trip-foot .price, .escape-foot .price, .escape-meta {
+  flex: 1 1 auto; min-width: 0; margin-right: auto;
+}
+.trip-foot .price .from { display: block; }
+.trip-foot .price .amt { white-space: nowrap; }
+.trip-actions {
+  display: flex !important; flex: 1 1 240px; min-width: 0;
+  gap: 8px !important; margin-left: 0 !important;
+}
+.trip-foot .btn, .escape-foot .btn, .trip-actions .btn {
+  flex: 1 1 0 !important; min-width: 0 !important; flex-shrink: 1 !important;
+  white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis;
+  justify-content: center; text-align: center;
+  padding-inline: 12px !important;
+}
+.nn-dcard-details, .nn-dcard-add, .nn-modal-actions .btn, .nn-hero-btn {
+  min-width: 0 !important; flex-shrink: 1 !important;
+  white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis;
+}
+
+@media (max-width: 767px) {
+  /* Next card always peeks: 80vw card + 16px left pad + 12px gap leaves
+     34px peek at 320px, 48px at 390px, 60px at 430px (340 cap). */
+  .trip-grid, .nn-dgrid, .escape-grid, .esc-grid, .nn-steps {
+    gap: 12px !important; padding: 6px 16px 18px !important;
+    scroll-padding-left: 16px !important; scroll-padding-right: 16px;
+  }
+  .trip-grid > .trip-card, .nn-dgrid > .nn-dcard,
+  .escape-grid > .escape-card, .esc-grid > .esc {
+    flex: 0 0 80vw !important; width: 80vw !important; max-width: 340px !important;
+    scroll-snap-align: start;
+  }
+  .nn-steps > .nn-step {
+    flex: 0 0 78vw !important; width: 78vw !important; max-width: 330px !important;
+    scroll-snap-align: start;
+  }
+  /* Journey footer: pricing line, then two equal buttons full row */
+  .trip-foot .price { flex: 1 1 100% !important; }
+  .trip-actions { flex: 1 1 100% !important; }
+  .trip-foot .btn, .escape-foot .btn, .trip-actions .btn {
+    height: 44px; min-height: 44px !important;
+    font-size: 13.5px !important; padding: 0 6px !important;
+  }
+  .escape-foot .escape-meta { flex: 1 1 100% !important; }
+  /* Destination card buttons fit the narrower card */
+  .nn-dcard-foot { gap: 6px !important; }
+  .nn-dcard-details, .nn-dcard-add {
+    font-size: 13px !important; padding: 0 4px !important; height: 44px;
+  }
+  .nn-dcard-arrow { width: 40px !important; height: 44px !important; flex: 0 0 40px !important; }
+  .nn-modal-actions .btn { font-size: 13.5px !important; padding-inline: 6px !important; }
+  .nn-hero-btn { font-size: 14.5px !important; padding-inline: 6px !important; }
+}
+/* Peek must be visible: reveal-on-scroll left off-screen row cards at
+   opacity 0, so the peeking next card looked like empty space. */
+.trip-grid .nn-reveal, .nn-dgrid .nn-reveal, .escape-grid .nn-reveal,
+.esc-grid .nn-reveal, .nn-steps .nn-reveal {
+  opacity: 1 !important; transform: none !important;
+}
