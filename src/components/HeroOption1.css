@@ -20,13 +20,21 @@
 .nn-hero-heading {
   font-family: Lora, Georgia, serif;
   font-weight: 500;
-  font-size: clamp(2.4rem, 4.2vw, 3.7rem);
-  line-height: 1.08;
+  /* Always exactly 2 lines: each line is a nowrap block, and the size is
+     fluid in vw so the longest line ("The Northeast of India,") fits the
+     container at every width from 320px phones to desktop. */
+  font-size: clamp(1.3rem, 7.5vw, 3.7rem);
+  line-height: 1.12;
   letter-spacing: -0.01em;
   color: #1e3320;
   margin: 0 auto;
-  max-width: 16em;
-  text-wrap: balance;
+  max-width: 100%;
+  text-align: center;
+}
+
+.nn-hero-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .nn-hero-heading em {
@@ -235,9 +243,7 @@
     padding: 0 1.1rem;
   }
 
-  .nn-hero-heading {
-    font-size: clamp(2rem, 9.5vw, 2.5rem);
-  }
+  /* Heading size stays on the fluid 7.5vw scale so it is always 2 lines. */
 
   .nn-hero-sub {
     font-size: 0.98rem;

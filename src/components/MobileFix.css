@@ -289,3 +289,28 @@
 @media (max-width: 767px) {
   .plan h2 { font-size: 21.5px !important; max-width: 355px !important; margin-inline: 0 !important; }
 }
+
+/* ---- v5 (2026-12-27): hero heading always exactly 2 lines ---- */
+@media (max-width: 767px) {
+  .nn-hero-heading {
+    /* Fluid with the screen: longest line fits at 320-430px, never wraps
+       to a 3rd line, never overflows. Overrides the fixed 36px / clamp
+       sizes above that made his iPhone show 3 lines. */
+    font-size: clamp(20px, 7.5vw, 36px) !important;
+    line-height: 1.14 !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    text-wrap: nowrap !important;
+  }
+  .nn-hero-line { display: block !important; white-space: nowrap !important; }
+}
+@media (max-width: 767px) {
+  /* Final CTA heading: max 2 lines even at 320px */
+  .plan h2 {
+    font-size: clamp(18px, 5.6vw, 23px) !important;
+    line-height: 1.18 !important;
+    max-width: 100% !important;
+    text-wrap: balance;
+  }
+}

@@ -124,8 +124,16 @@ export function HeroOption1() {
   return (
     <section className="nn-hero" aria-label="Northnest introduction">
       <div className="nn-hero-inner">
-        <h1 className="nn-hero-heading">
-          The Northeast of India, <em>travelled with attention.</em>
+        <h1
+          className="nn-hero-heading"
+          aria-label="The Northeast of India, travelled with attention."
+        >
+          <span className="nn-hero-line" aria-hidden="true">
+            The Northeast of India,
+          </span>
+          <span className="nn-hero-line" aria-hidden="true">
+            <em>travelled with attention.</em>
+          </span>
         </h1>
         <p className="nn-hero-sub">
           Slow, comfortable, community-led journeys into one of Asia&apos;s
